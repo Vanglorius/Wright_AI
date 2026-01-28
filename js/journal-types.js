@@ -241,6 +241,64 @@ const JOURNAL_TYPES = [
     }
   },
   {
+    id: "shadow",
+    name: "Shadow Work",
+    icon: "\uD83C\uDF11",
+    description: "Explore the hidden, repressed, or unconscious parts of yourself with honest curiosity.",
+    motivations: [
+      {
+        id: "triggers",
+        label: "Something triggered a strong reaction in me",
+        description: "Examine what's underneath an outsized emotional response."
+      },
+      {
+        id: "recurring",
+        label: "I keep repeating a behavior I don't like",
+        description: "Dig into the root of a pattern you want to understand."
+      },
+      {
+        id: "projection",
+        label: "I'm bothered by a trait I see in someone else",
+        description: "Explore whether what you dislike in others reflects something within."
+      },
+      {
+        id: "integration",
+        label: "I want to accept a part of myself I've been rejecting",
+        description: "Move toward wholeness by embracing what you've pushed away."
+      }
+    ],
+    prompts: {
+      triggers: [
+        "Describe the situation that triggered you. What exactly happened, and how did you react?",
+        "What emotion came up most strongly? Try to name the feeling beneath the surface one -- what's under the anger, the frustration, or the hurt?",
+        "Does this reaction remind you of anything from your past? When did you first feel this way?",
+        "What story are you telling yourself about this situation? Is there another way to read it?",
+        "What would it look like to respond from your calmest, most grounded self next time?"
+      ],
+      recurring: [
+        "Describe the behavior pattern without judging yourself. What do you do, and when does it tend to show up?",
+        "What need is this behavior trying to meet? What does it protect you from?",
+        "When did this pattern start? Can you trace it back to a specific experience or period in your life?",
+        "If this behavior could speak, what would it say it's doing for you?",
+        "What would you need to feel safe enough to try a different response? What's one small step toward that?"
+      ],
+      projection: [
+        "Who is bothering you, and what specific trait or behavior gets under your skin?",
+        "Be honest: is there any version of this trait in yourself, even a small or hidden one? Describe it without judgment.",
+        "Why might this trait feel threatening or uncomfortable to you? What does it challenge about how you see yourself?",
+        "Think of someone you admire. Do they have a shadow side too? How does that change your view of them?",
+        "What would it mean to accept that this quality exists in you, even a little? Write what that acceptance might look like."
+      ],
+      integration: [
+        "What part of yourself have you been pushing away, hiding, or feeling ashamed of?",
+        "Where did you first learn that this part of you was unacceptable? Who taught you that?",
+        "How has rejecting this part of yourself cost you? What has it prevented you from doing or being?",
+        "Write a letter to this rejected part of yourself. Start with: 'I see you, and...'",
+        "Imagine fully accepting this part of yourself. How would your daily life change? How would you feel walking through the world?"
+      ]
+    }
+  },
+  {
     id: "creative",
     name: "Creative Writing",
     icon: "\uD83D\uDD8B\uFE0F",
