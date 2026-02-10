@@ -9,8 +9,6 @@
 
 # Packages #
 ############
-# it's better to unpack these files and commit the raw source
-# git has its own built in compression methods
 *.7z
 *.dmg
 *.gz
@@ -35,3 +33,45 @@
 .Trashes
 ehthumbs.db
 Thumbs.db
+
+# Python #
+###########
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.eggs/
+*.egg
+
+# Virtual environments #
+########################
+.venv/
+venv/
+ENV/
+
+# Environment variables #
+#########################
+.env
+.env.local
+.env.production
+
+# IDE #
+#######
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Testing #
+###########
+.coverage
+htmlcov/
+.pytest_cache/
+.mypy_cache/
+
+# Docker #
+##########
+docker-compose.override.yml

@@ -1,94 +1,137 @@
-<header>
+# FareGenie
 
-<!--
-  <<< Author notes: Course header >>>
-  Read <https://skills.github.com/quickstart> for more information about how to build courses using this template.
-  Include a 1280×640 image, course name in sentence case, and a concise description in emphasis.
-  In your repository settings: enable template repository, add your 1280×640 social image, auto delete head branches.
-  Next to "About", add description & tags; disable releases, packages, & environments.
-  Add your open source license, GitHub uses the MIT license.
--->
+**AI-Powered Flight Pricing Intelligence**
 
-# Code with GitHub Copilot
+Beat the algorithm. Save on every flight.
 
-_GitHub Copilot can help you code by offering autocomplete-style suggestions right in VS Code and Codespaces._
+## Overview
 
-</header>
+FareGenie is an AI-powered flight pricing intelligence platform that transforms seven discrete analytical strategies into a unified, automated service. The platform analyzes airline pricing from every exploitable angle to deliver actionable savings recommendations to travelers.
 
-<!--
-  <<< Author notes: Step 1 >>>
-  Choose 3-5 steps for your course.
-  The first step is always the hardest, so pick something easy!
-  Link to docs.github.com for further explanations.
-  Encourage users to open new tabs for steps!
--->
+## The 7-Module Analysis Pipeline
 
-## Step 1: Leverage Codespaces with VS Code for Copilot
+| Module | Name | Purpose |
+|--------|------|---------|
+| 1 | Hidden Route Scanner | Discover cheaper routing via hidden-city, split-ticket, and nearby airports |
+| 2 | Price Manipulation Detector | Detect and avoid cookie/fingerprint-based price inflation |
+| 3 | Geo-Pricing Bypass Analyzer | Compare fares across 6+ markets for geo-pricing arbitrage |
+| 4 | Timing Sweet Spot Finder | Identify optimal booking timing with buy-now confidence scores |
+| 5 | Fare Rule Exploiter | Decode fare rules to find exploitable booking strategies |
+| 6 | Airline vs OTA Comparison | Compare pricing across direct bookings, OTAs, and aggregators |
+| 7 | Price Drop Watch Strategist | Design personalized monitoring without triggering price increases |
 
-_Welcome to "Develop With AI Powered Code Suggestions Using GitHub Copilot and VS Code"! :wave:_
+## Tech Stack
 
-GitHub Copilot is an AI pair programmer that helps you write code faster and with less work. It draws context from comments and code to suggest individual lines and whole functions instantly. GitHub Copilot is powered by OpenAI Codex, a generative pretrained language model created by OpenAI.
+- **Backend:** Python 3.11 / FastAPI (async)
+- **AI Engine:** Anthropic Claude API (7-module prompt pipeline)
+- **Flight Data:** Amadeus GDS API (real-time fares, multi-market pricing)
+- **Database:** PostgreSQL with SQLAlchemy (async) + Alembic migrations
+- **Cache/Queue:** Redis + Celery (background analysis, price monitoring)
+- **Auth:** JWT (access/refresh tokens) with bcrypt password hashing
+- **Payments:** Stripe (subscriptions + per-analysis billing)
+- **Deployment:** Docker + Render (scaling path to AWS)
 
-**Copilot works with many code editors including VS Code, Visual Studio, JetBrains IDE, and Neovim.**
+## Project Structure
 
-Additionally, GitHub Copilot is trained on all languages that appear in public repositories. For each language, the quality of suggestions you receive may depend on the volume and diversity of training data for that language.
+```
+faregenie/
+├── app/
+│   ├── main.py                  # FastAPI application factory
+│   ├── config.py                # Pydantic BaseSettings
+│   ├── api/v1/
+│   │   ├── routes/
+│   │   │   ├── analysis.py      # POST /analyze, GET /analysis/{id}
+│   │   │   ├── monitoring.py    # CRUD for price watch alerts
+│   │   │   ├── auth.py          # Register, login, token refresh
+│   │   │   └── users.py         # Profile, subscription
+│   │   ├── dependencies.py      # Auth deps, rate limiter
+│   │   └── schemas.py           # Pydantic request/response models
+│   ├── engine/                  # Core analysis pipeline
+│   │   ├── orchestrator.py      # Pipeline coordinator
+│   │   ├── modules/             # 7 analysis modules
+│   │   ├── output_parser.py     # JSON schema validation
+│   │   └── report_generator.py  # Unified report assembly
+│   ├── services/                # External integrations
+│   │   ├── amadeus_client.py    # Amadeus API wrapper
+│   │   ├── claude_client.py     # Anthropic API wrapper
+│   │   ├── fx_client.py         # Exchange rate service
+│   │   └── email_service.py     # Alert notifications
+│   ├── models/                  # SQLAlchemy ORM models
+│   ├── workers/                 # Celery task definitions
+│   └── db/                      # Alembic migrations
+├── tests/
+├── docker-compose.yml
+├── Dockerfile
+└── render.yaml
+```
 
-Using Copilot inside a Codespace shows just how easy it is to get up and running with GitHub's suite of [Collaborative Coding](https://github.com/features#features-collaboration) tools.
+## Quick Start
 
-> **Note**
-> This skills exercise will focus on leveraging GitHub Codespace. It is recommended that you complete the GitHub skill, [Codespaces](https://github.com/skills/code-with-codespaces), before moving forward with this exercise.
+### Prerequisites
 
-### :keyboard: Activity: Enable Copilot inside a Codespace
+- Python 3.11+
+- PostgreSQL 16
+- Redis 7
+- API keys: Anthropic, Amadeus, ExchangeRate-API
 
-**We recommend opening another browser tab to work through the following activities so you can keep these instructions open for reference.**
+### Setup
 
-Before you open up a codespace on a repository, you can create a development container and define specific extensions or configurations that will be used or installed in your codespace. Let's create this development container and add copilot to the list of extensions.
+```bash
+# Clone and enter project
+git clone <repo-url> && cd Wright_AI
 
-1. Navigating back to your **Code** tab of your repository, click the **Add file** drop-down button, and then click `Create new file`.
-1. Type or paste the following in the empty text field prompt to name your file.
-   ```
-   .devcontainer/devcontainer.json
-   ```
-1. In the body of the new **.devcontainer/devcontainer.json** file, add the following content:
-   ```
-   {
-       // Name this configuration
-       "name": "Codespace for Skills!",
-       "customizations": {
-           "vscode": {
-               "extensions": [
-                   "GitHub.copilot"
-               ]
-           }
-       }
-   }
-   ```
-1. Select the option to **Commit directly to the `main` branch**, and then click the **Commit new file** button.
-1. Navigate back to the home page of your repository by clicking the **Code** tab located at the top left of the screen.
-1. Click the **Code** button located in the middle of the page.
-1. Click the **Codespaces** tab on the box that pops up.
-1. Click the **Create codespace on main** button.
+# Create virtual environment
+python -m venv .venv && source .venv/bin/activate
 
-   **Wait about 2 minutes for the codespace to spin itself up.**
+# Install dependencies
+pip install -e ".[dev]"
 
-1. Verify your codespace is running. The browser should contain a VS Code web-based editor and a terminal should be present such as the below:
-   ![Screen Shot 2023-03-09 at 9 09 07 AM](https://user-images.githubusercontent.com/26442605/224102962-d0222578-3f10-4566-856d-8d59f28fcf2e.png)
-1. The `copilot` extension should show up in the VS Code extension list. Click the extensions sidebar tab. You should see the following:
-   ![Screen Shot 2023-03-09 at 9 04 13 AM](https://user-images.githubusercontent.com/26442605/224102514-7d6d2f51-f435-401d-a529-7bae3ae3e511.png)
+# Copy and configure environment
+cp .env.example .env
+# Edit .env with your API keys
 
-**Wait about 60 seconds then refresh your repository landing page for the next step.**
+# Start services (PostgreSQL + Redis)
+docker compose up db redis -d
 
-<footer>
+# Run database migrations
+alembic -c faregenie/app/db/alembic.ini upgrade head
 
-<!--
-  <<< Author notes: Footer >>>
-  Add a link to get support, GitHub status page, code of conduct, license link.
--->
+# Start the API server
+uvicorn faregenie.app.main:app --reload
 
----
+# Start the Celery worker (separate terminal)
+celery -A faregenie.app.workers.celery_app worker --loglevel=info
+```
 
-Get help: [Post in our discussion board](https://github.com/orgs/skills/discussions/categories/code-with-copilot) &bull; [Review the GitHub status page](https://www.githubstatus.com/)
+### Docker (Full Stack)
 
-&copy; 2023 GitHub &bull; [Code of Conduct](https://www.contributor-covenant.org/version/2/1/code_of_conduct/code_of_conduct.md) &bull; [MIT License](https://gh.io/mit)
+```bash
+docker compose up --build
+```
 
-</footer>
+The API will be available at `http://localhost:8000` with docs at `http://localhost:8000/docs`.
+
+## API Endpoints
+
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| POST | `/api/v1/auth/register` | Register new account |
+| POST | `/api/v1/auth/login` | Login (returns JWT) |
+| POST | `/api/v1/analysis` | Submit flight analysis |
+| GET | `/api/v1/analysis/{id}` | Get analysis results |
+| GET | `/api/v1/analysis/{id}/module/{n}` | Get specific module result |
+| GET | `/api/v1/analysis` | Analysis history |
+| POST | `/api/v1/monitors` | Create price monitor |
+| GET | `/api/v1/monitors` | List monitors |
+| DELETE | `/api/v1/monitors/{id}` | Cancel monitor |
+| GET | `/health` | Service health check |
+
+## Running Tests
+
+```bash
+pytest tests/ -v
+```
+
+## License
+
+MIT
