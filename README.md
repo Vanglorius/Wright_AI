@@ -1,94 +1,141 @@
-<header>
+# HireGenie
 
-<!--
-  <<< Author notes: Course header >>>
-  Read <https://skills.github.com/quickstart> for more information about how to build courses using this template.
-  Include a 1280×640 image, course name in sentence case, and a concise description in emphasis.
-  In your repository settings: enable template repository, add your 1280×640 social image, auto delete head branches.
-  Next to "About", add description & tags; disable releases, packages, & environments.
-  Add your open source license, GitHub uses the MIT license.
--->
+**AI-Powered Job Application Intelligence Engine**
 
-# Code with GitHub Copilot
+Upload your resume and paste a job posting. HireGenie runs 7 AI analysis modules in sequence — each building on the last — to produce a complete application intelligence package.
 
-_GitHub Copilot can help you code by offering autocomplete-style suggestions right in VS Code and Codespaces._
+## The 7-Module Pipeline
 
-</header>
+| Module | Name | What It Does |
+|--------|------|-------------|
+| 1 | Resume-Job Fit Analyzer | Fit score, gap analysis, keyword mapping, strengths/weaknesses |
+| 2 | ATS Optimization Engine | Optimized resume with ATS keywords, formatting fixes, impact rewrites |
+| 3 | Company Intelligence Brief | Company culture, recent news, competitors, insider talking points |
+| 4 | Interview Preparation Suite | 30+ tailored questions with STAR-framework answers |
+| 5 | Cover Letter Generator | Two tone-calibrated versions (formal + conversational) |
+| 6 | Salary Negotiation Playbook | Market range, negotiation scripts, total comp analysis |
+| 7 | Application Strategy Report | Priority score, networking plan, follow-up timeline, elevator pitch |
 
-<!--
-  <<< Author notes: Step 1 >>>
-  Choose 3-5 steps for your course.
-  The first step is always the hardest, so pick something easy!
-  Link to docs.github.com for further explanations.
-  Encourage users to open new tabs for steps!
--->
+Each module receives accumulated context from all previous modules. Interview prep knows your resume gaps. Cover letters reflect company intel. Everything is connected.
 
-## Step 1: Leverage Codespaces with VS Code for Copilot
+## Tech Stack
 
-_Welcome to "Develop With AI Powered Code Suggestions Using GitHub Copilot and VS Code"! :wave:_
+**Backend:** Python 3.12 / FastAPI / SQLAlchemy / PostgreSQL / Redis
+**Frontend:** Next.js 15 / React 19 / Tailwind CSS
+**AI:** Claude API (Anthropic) — 7-module sequential pipeline with context threading
+**Infrastructure:** Docker / Render
 
-GitHub Copilot is an AI pair programmer that helps you write code faster and with less work. It draws context from comments and code to suggest individual lines and whole functions instantly. GitHub Copilot is powered by OpenAI Codex, a generative pretrained language model created by OpenAI.
+## Quick Start
 
-**Copilot works with many code editors including VS Code, Visual Studio, JetBrains IDE, and Neovim.**
+### Prerequisites
 
-Additionally, GitHub Copilot is trained on all languages that appear in public repositories. For each language, the quality of suggestions you receive may depend on the volume and diversity of training data for that language.
+- Python 3.12+
+- Node.js 20+
+- PostgreSQL 16+
+- Redis 7+
 
-Using Copilot inside a Codespace shows just how easy it is to get up and running with GitHub's suite of [Collaborative Coding](https://github.com/features#features-collaboration) tools.
+### Using Docker Compose
 
-> **Note**
-> This skills exercise will focus on leveraging GitHub Codespace. It is recommended that you complete the GitHub skill, [Codespaces](https://github.com/skills/code-with-codespaces), before moving forward with this exercise.
+```bash
+# Set your Anthropic API key
+export ANTHROPIC_API_KEY=your-key-here
 
-### :keyboard: Activity: Enable Copilot inside a Codespace
+# Start all services
+docker-compose up -d
+```
 
-**We recommend opening another browser tab to work through the following activities so you can keep these instructions open for reference.**
+API: http://localhost:8000
+Frontend: http://localhost:3000
 
-Before you open up a codespace on a repository, you can create a development container and define specific extensions or configurations that will be used or installed in your codespace. Let's create this development container and add copilot to the list of extensions.
+### Manual Setup
 
-1. Navigating back to your **Code** tab of your repository, click the **Add file** drop-down button, and then click `Create new file`.
-1. Type or paste the following in the empty text field prompt to name your file.
-   ```
-   .devcontainer/devcontainer.json
-   ```
-1. In the body of the new **.devcontainer/devcontainer.json** file, add the following content:
-   ```
-   {
-       // Name this configuration
-       "name": "Codespace for Skills!",
-       "customizations": {
-           "vscode": {
-               "extensions": [
-                   "GitHub.copilot"
-               ]
-           }
-       }
-   }
-   ```
-1. Select the option to **Commit directly to the `main` branch**, and then click the **Commit new file** button.
-1. Navigate back to the home page of your repository by clicking the **Code** tab located at the top left of the screen.
-1. Click the **Code** button located in the middle of the page.
-1. Click the **Codespaces** tab on the box that pops up.
-1. Click the **Create codespace on main** button.
+**Backend:**
 
-   **Wait about 2 minutes for the codespace to spin itself up.**
+```bash
+cd backend
+python -m venv venv
+source venv/bin/activate
+pip install -r requirements.txt
+cp .env.example .env  # Edit with your settings
+uvicorn main:app --reload
+```
 
-1. Verify your codespace is running. The browser should contain a VS Code web-based editor and a terminal should be present such as the below:
-   ![Screen Shot 2023-03-09 at 9 09 07 AM](https://user-images.githubusercontent.com/26442605/224102962-d0222578-3f10-4566-856d-8d59f28fcf2e.png)
-1. The `copilot` extension should show up in the VS Code extension list. Click the extensions sidebar tab. You should see the following:
-   ![Screen Shot 2023-03-09 at 9 04 13 AM](https://user-images.githubusercontent.com/26442605/224102514-7d6d2f51-f435-401d-a529-7bae3ae3e511.png)
+**Frontend:**
 
-**Wait about 60 seconds then refresh your repository landing page for the next step.**
+```bash
+cd frontend
+npm install
+npm run dev
+```
 
-<footer>
+## API Endpoints
 
-<!--
-  <<< Author notes: Footer >>>
-  Add a link to get support, GitHub status page, code of conduct, license link.
--->
+| Method | Path | Description |
+|--------|------|-------------|
+| POST | `/api/auth/register` | Create account |
+| POST | `/api/auth/login` | Sign in |
+| GET | `/api/auth/me` | Get current user |
+| POST | `/api/analysis/upload-resume` | Upload resume (PDF/DOCX) |
+| GET | `/api/analysis/resumes` | List saved resumes |
+| POST | `/api/analysis/start` | Start analysis pipeline |
+| GET | `/api/analysis/jobs` | List analysis jobs |
+| GET | `/api/analysis/jobs/{id}` | Get job status/progress |
+| GET | `/api/analysis/report/{id}` | Get completed report |
+
+## Project Structure
+
+```
+├── backend/
+│   ├── api/                  # FastAPI route handlers
+│   │   ├── auth.py           # Authentication endpoints
+│   │   └── analysis.py       # Resume upload, analysis, reports
+│   ├── models/
+│   │   ├── database.py       # SQLAlchemy ORM models
+│   │   └── schemas.py        # Pydantic request/response schemas
+│   ├── services/
+│   │   ├── auth.py           # JWT authentication
+│   │   ├── resume_parser.py  # PDF/DOCX text extraction
+│   │   ├── job_scraper.py    # Job posting URL scraper
+│   │   ├── orchestrator.py   # Pipeline orchestration engine
+│   │   └── modules/          # 7 AI analysis modules
+│   │       ├── base.py       # Base module with Claude API integration
+│   │       ├── m1_fit_analyzer.py
+│   │       ├── m2_ats_optimizer.py
+│   │       ├── m3_company_intel.py
+│   │       ├── m4_interview_prep.py
+│   │       ├── m5_cover_letter.py
+│   │       ├── m6_salary_negotiation.py
+│   │       └── m7_application_strategy.py
+│   ├── config.py             # Settings via pydantic-settings
+│   ├── database.py           # Async SQLAlchemy engine
+│   ├── main.py               # FastAPI app entry point
+│   └── requirements.txt
+├── frontend/
+│   ├── src/
+│   │   ├── app/              # Next.js App Router pages
+│   │   │   ├── page.tsx              # Landing page
+│   │   │   ├── login/page.tsx        # Login
+│   │   │   ├── register/page.tsx     # Registration
+│   │   │   ├── dashboard/page.tsx    # Analysis history
+│   │   │   ├── new-analysis/page.tsx # Upload & start analysis
+│   │   │   └── report/[id]/page.tsx  # Full report view
+│   │   ├── components/       # Reusable UI components
+│   │   └── lib/api.ts        # API client
+│   ├── package.json
+│   └── tailwind.config.js
+└── docker-compose.yml
+```
+
+## Pricing Tiers
+
+| Tier | Price | Analyses/Month |
+|------|-------|---------------|
+| Free | $0 | 2 (Modules 1+2 only) |
+| Starter | $14.99/mo | 10 full analyses |
+| Pro | $29.99/mo | Unlimited |
+| Career Coach | $79.99/mo | 25 client profiles |
+| Per Application | $4.99 | Single full analysis |
 
 ---
 
-Get help: [Post in our discussion board](https://github.com/orgs/skills/discussions/categories/code-with-copilot) &bull; [Review the GitHub status page](https://www.githubstatus.com/)
-
-&copy; 2023 GitHub &bull; [Code of Conduct](https://www.contributor-covenant.org/version/2/1/code_of_conduct/code_of_conduct.md) &bull; [MIT License](https://gh.io/mit)
-
-</footer>
+Vanglorius Digital Ventures LLC — 2026
