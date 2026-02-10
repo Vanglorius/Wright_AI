@@ -1,0 +1,91 @@
+# Render Blueprint — CreatorPulse deployment configuration
+services:
+  # FastAPI backend
+  - type: web
+    name: creatorpulse-api
+    runtime: python
+    region: oregon
+    plan: starter
+    buildCommand: cd backend && pip install -r requirements.txt
+    startCommand: cd backend && uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: creatorpulse-db
+          property: connectionString
+      - key: REDIS_URL
+        fromService:
+          name: creatorpulse-redis
+          type: redis
+          property: connectionString
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      - key: GOOGLE_CLIENT_ID
+        sync: false
+      - key: GOOGLE_CLIENT_SECRET
+        sync: false
+      - key: STRIPE_SECRET_KEY
+        sync: false
+      - key: STRIPE_WEBHOOK_SECRET
+        sync: false
+      - key: SECRET_KEY
+        generateValue: true
+      - key: TOKEN_ENCRYPTION_KEY
+        generateValue: true
+      - key: FRONTEND_URL
+        value: https://creatorpulse.onrender.com
+
+  # Background worker
+  - type: worker
+    name: creatorpulse-worker
+    runtime: python
+    region: oregon
+    plan: starter
+    buildCommand: cd backend && pip install -r requirements.txt
+    startCommand: cd backend && python -m app.worker
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: creatorpulse-db
+          property: connectionString
+      - key: REDIS_URL
+        fromService:
+          name: creatorpulse-redis
+          type: redis
+          property: connectionString
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      - key: GOOGLE_CLIENT_ID
+        sync: false
+      - key: GOOGLE_CLIENT_SECRET
+        sync: false
+      - key: SECRET_KEY
+        generateValue: true
+      - key: TOKEN_ENCRYPTION_KEY
+        generateValue: true
+
+  # Next.js frontend
+  - type: web
+    name: creatorpulse-frontend
+    runtime: node
+    region: oregon
+    plan: starter
+    buildCommand: cd frontend && npm install && npm run build
+    startCommand: cd frontend && npm start
+    envVars:
+      - key: NEXT_PUBLIC_API_URL
+        value: https://creatorpulse-api.onrender.com
+
+  # Redis
+  - type: redis
+    name: creatorpulse-redis
+    region: oregon
+    plan: free
+    maxmemoryPolicy: allkeys-lru
+
+databases:
+  - name: creatorpulse-db
+    region: oregon
+    plan: starter
+    databaseName: creatorpulse
+    postgresMajorVersion: 16
