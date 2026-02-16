@@ -39,7 +39,7 @@ class SevensGame {
           <option value="7">7 Rounds</option>
         </select>
         <br>
-        <button class="btn btn-primary" onclick="currentGame.startGame()">Start Game</button>
+        <button class="btn btn-primary" data-action="startGame">Start Game</button>
       </div>
     `;
   }
@@ -140,8 +140,8 @@ class SevensGame {
         if (this.rollsUsed > 0 && activeDice.length > 0) {
           const score = Dice.sum(activeDice);
           status.textContent = `Current score: ${score}. Roll remaining dice again or keep score?`;
-          let btns = `<button class="btn btn-primary" onclick="currentGame.doRoll()">Roll Again</button>`;
-          btns += `<button class="btn btn-warning" onclick="currentGame.keepScore()">Keep Score (${score})</button>`;
+          let btns = `<button class="btn btn-primary" data-action="doRoll">Roll Again</button>`;
+          btns += `<button class="btn btn-warning" data-action="keepScore">Keep Score (${score})</button>`;
           actions.innerHTML = btns;
         } else if (this.rollsUsed > 0 && activeDice.length === 0) {
           status.textContent = `All dice removed! Score: 0`;
@@ -150,7 +150,7 @@ class SevensGame {
           setTimeout(() => this.finishTurn(0), 1000);
         } else {
           status.textContent = 'Roll 6 dice!';
-          actions.innerHTML = `<button class="btn btn-primary" onclick="currentGame.doRoll()">Roll Dice</button>`;
+          actions.innerHTML = `<button class="btn btn-primary" data-action="doRoll">Roll Dice</button>`;
         }
       } else {
         const score = Dice.sum(this.getActiveDice());
@@ -300,7 +300,7 @@ class SevensGame {
         html += `<tr><td>${p.name}</td><td>${p.roundScore}</td><td>${p.totalScore}</td></tr>`;
       });
       html += '</table>';
-      html += `<div class="btn-group"><button class="btn btn-primary" onclick="currentGame.advanceRound()">Next Round</button></div>`;
+      html += `<div class="btn-group"><button class="btn btn-primary" data-action="advanceRound">Next Round</button></div>`;
       this.container.innerHTML = html;
     }
   }
@@ -327,8 +327,8 @@ class SevensGame {
     });
     html += '</table>';
     html += `<div class="btn-group">
-      <button class="btn btn-primary" onclick="currentGame.startGame()">Play Again</button>
-      <button class="btn btn-secondary" onclick="currentGame.showSetup()">New Setup</button>
+      <button class="btn btn-primary" data-action="startGame">Play Again</button>
+      <button class="btn btn-secondary" data-action="showSetup">New Setup</button>
     </div>`;
     this.container.innerHTML = html;
   }

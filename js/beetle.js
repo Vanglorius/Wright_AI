@@ -27,7 +27,7 @@ class BeetleGame {
           <option value="4">4 Players</option>
         </select>
         <br>
-        <button class="btn btn-primary" onclick="currentGame.startGame()">Start Game</button>
+        <button class="btn btn-primary" data-action="startGame">Start Game</button>
       </div>
     `;
   }
@@ -119,7 +119,7 @@ class BeetleGame {
 
     if (p.isHuman) {
       status.textContent = 'Roll the die!';
-      actions.innerHTML = `<button class="btn btn-primary" onclick="currentGame.doRoll()">Roll</button>`;
+      actions.innerHTML = `<button class="btn btn-primary" data-action="doRoll">Roll</button>`;
     } else {
       status.textContent = `${p.name} is rolling...`;
       actions.innerHTML = '';
@@ -194,8 +194,8 @@ class BeetleGame {
     });
     html += '</div>';
     html += `<div class="btn-group">
-      <button class="btn btn-primary" onclick="currentGame.startGame()">Play Again</button>
-      <button class="btn btn-secondary" onclick="currentGame.showSetup()">New Setup</button>
+      <button class="btn btn-primary" data-action="startGame">Play Again</button>
+      <button class="btn btn-secondary" data-action="showSetup">New Setup</button>
     </div>`;
     this.container.innerHTML = html;
   }

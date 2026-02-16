@@ -36,7 +36,7 @@ class BostonGame {
           <option value="7">7 Rounds</option>
         </select>
         <br>
-        <button class="btn btn-primary" onclick="currentGame.startGame()">Start Game</button>
+        <button class="btn btn-primary" data-action="startGame">Start Game</button>
       </div>
     `;
   }
@@ -100,7 +100,7 @@ class BostonGame {
     if (p.isHuman) {
       if (this.remainingDice > 0) {
         status.textContent = `Roll ${this.remainingDice} dice, then the highest is kept.`;
-        actions.innerHTML = `<button class="btn btn-primary" onclick="currentGame.doRoll()">Roll</button>`;
+        actions.innerHTML = `<button class="btn btn-primary" data-action="doRoll">Roll</button>`;
       }
     } else {
       status.textContent = `${p.name} is rolling...`;
@@ -174,7 +174,7 @@ class BostonGame {
         html += `<tr class="${p.roundScore === best ? 'winner' : ''}"><td>${p.name}</td><td>${p.roundScore}</td><td>${p.roundsWon}</td></tr>`;
       });
       html += '</table>';
-      html += `<div class="btn-group"><button class="btn btn-primary" onclick="currentGame.nextRound()">Next Round</button></div>`;
+      html += `<div class="btn-group"><button class="btn btn-primary" data-action="nextRound">Next Round</button></div>`;
       this.container.innerHTML = html;
     }
   }
@@ -203,8 +203,8 @@ class BostonGame {
     });
     html += '</table>';
     html += `<div class="btn-group">
-      <button class="btn btn-primary" onclick="currentGame.startGame()">Play Again</button>
-      <button class="btn btn-secondary" onclick="currentGame.showSetup()">New Setup</button>
+      <button class="btn btn-primary" data-action="startGame">Play Again</button>
+      <button class="btn btn-secondary" data-action="showSetup">New Setup</button>
     </div>`;
     this.container.innerHTML = html;
   }

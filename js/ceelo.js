@@ -44,7 +44,7 @@ class CeeLoGame {
           <option value="25">$25</option>
         </select>
         <br>
-        <button class="btn btn-primary" onclick="currentGame.startGame()">Start Game</button>
+        <button class="btn btn-primary" data-action="startGame">Start Game</button>
       </div>
     `;
   }
@@ -123,7 +123,7 @@ class CeeLoGame {
         if (current.isHuman) {
           status.textContent = `${current.name}: Roll your dice!`;
           status.className = 'status-bar info';
-          actions.innerHTML = `<button class="btn btn-primary" onclick="currentGame.rollForCurrent()">Roll Dice</button>`;
+          actions.innerHTML = `<button class="btn btn-primary" data-action="rollForCurrent">Roll Dice</button>`;
         } else {
           status.textContent = `${current.name} is rolling...`;
           status.className = 'status-bar neutral';
@@ -281,14 +281,14 @@ class CeeLoGame {
       const winner = alive[0] || this.players[0];
       status.textContent = `Game Over! ${winner.name} wins with $${winner.money}!`;
       status.className = 'status-bar win';
-      actions.innerHTML = `<button class="btn btn-primary" onclick="currentGame.showSetup()">New Game</button>`;
+      actions.innerHTML = `<button class="btn btn-primary" data-action="showSetup">New Game</button>`;
       return;
     }
 
     // Rotate banker
     status.textContent = 'Round complete!';
     status.className = 'status-bar info';
-    actions.innerHTML = `<button class="btn btn-primary" onclick="currentGame.nextRound()">Next Round</button>`;
+    actions.innerHTML = `<button class="btn btn-primary" data-action="nextRound">Next Round</button>`;
   }
 
   nextRound() {

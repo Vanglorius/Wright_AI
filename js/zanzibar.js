@@ -39,7 +39,7 @@ class ZanzibarGame {
           <option value="20" selected>20 Chips</option>
         </select>
         <br>
-        <button class="btn btn-primary" onclick="currentGame.startGame()">Start Game</button>
+        <button class="btn btn-primary" data-action="startGame">Start Game</button>
       </div>
     `;
   }
@@ -132,9 +132,9 @@ class ZanzibarGame {
 
     if (p.isHuman) {
       if (rollsLeft > 0) {
-        let btns = `<button class="btn btn-primary" onclick="currentGame.doRoll()">Roll${this.rollsUsed > 0 ? ' Again' : ''}</button>`;
+        let btns = `<button class="btn btn-primary" data-action="doRoll">Roll${this.rollsUsed > 0 ? ' Again' : ''}</button>`;
         if (this.rollsUsed > 0) {
-          btns += `<button class="btn btn-warning" onclick="currentGame.stopRolling()">Stop Rolling</button>`;
+          btns += `<button class="btn btn-warning" data-action="stopRolling">Stop Rolling</button>`;
         }
         status.textContent = this.rollsUsed === 0 ? 'Roll your dice!' : 'Click dice to keep/unkeep, then roll again or stop.';
         actions.innerHTML = btns;
@@ -280,11 +280,11 @@ class ZanzibarGame {
     if (winners.length > 0) {
       html += `<div class="status-bar win">${winners[0].name} shed all their chips and wins!</div>`;
       html += `<div class="btn-group">
-        <button class="btn btn-primary" onclick="currentGame.showSetup()">New Game</button>
+        <button class="btn btn-primary" data-action="showSetup">New Game</button>
       </div>`;
     } else {
       html += `<div class="btn-group">
-        <button class="btn btn-primary" onclick="currentGame.startRound()">Next Round</button>
+        <button class="btn btn-primary" data-action="startRound">Next Round</button>
       </div>`;
     }
 

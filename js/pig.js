@@ -35,7 +35,7 @@ class PigGame {
           <option value="150">150 Points</option>
         </select>
         <br>
-        <button class="btn btn-primary" onclick="currentGame.startGame()">Start Game</button>
+        <button class="btn btn-primary" data-action="startGame">Start Game</button>
       </div>
     `;
   }
@@ -90,9 +90,9 @@ class PigGame {
     if (p.isHuman) {
       status.textContent = 'Roll or hold?';
       status.className = 'status-bar info';
-      let btns = `<button class="btn btn-primary" onclick="currentGame.doRoll()">Roll</button>`;
+      let btns = `<button class="btn btn-primary" data-action="doRoll">Roll</button>`;
       if (this.turnScore > 0) {
-        btns += `<button class="btn btn-warning" onclick="currentGame.hold()">Hold (+${this.turnScore})</button>`;
+        btns += `<button class="btn btn-warning" data-action="hold">Hold (+${this.turnScore})</button>`;
       }
       actions.innerHTML = btns;
     } else {
@@ -184,8 +184,8 @@ class PigGame {
     });
     html += '</table>';
     html += `<div class="btn-group">
-      <button class="btn btn-primary" onclick="currentGame.startGame()">Play Again</button>
-      <button class="btn btn-secondary" onclick="currentGame.showSetup()">New Setup</button>
+      <button class="btn btn-primary" data-action="startGame">Play Again</button>
+      <button class="btn btn-secondary" data-action="showSetup">New Setup</button>
     </div>`;
     this.container.innerHTML = html;
   }

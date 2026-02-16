@@ -33,7 +33,7 @@ class ShipGame {
           <option value="5">5 Players</option>
         </select>
         <br>
-        <button class="btn btn-primary" onclick="currentGame.startGame()">Start Game</button>
+        <button class="btn btn-primary" data-action="startGame">Start Game</button>
       </div>
     `;
   }
@@ -104,9 +104,9 @@ class ShipGame {
     if (p.isHuman) {
       if (this.rollsLeft > 0) {
         const canReroll = this.hasShip && this.hasCaptain && this.hasCrew && this.rollsLeft > 0;
-        let btns = `<button class="btn btn-primary" onclick="currentGame.doRoll()">Roll Dice</button>`;
+        let btns = `<button class="btn btn-primary" data-action="doRoll">Roll Dice</button>`;
         if (canReroll && this.dice[0] !== 0) {
-          btns += `<button class="btn btn-secondary" onclick="currentGame.keepCargo()">Keep Cargo</button>`;
+          btns += `<button class="btn btn-secondary" data-action="keepCargo">Keep Cargo</button>`;
         }
         actions.innerHTML = btns;
         if (this.hasShip && this.hasCaptain && this.hasCrew) {
@@ -236,8 +236,8 @@ class ShipGame {
     });
     html += '</table>';
     html += `<div class="btn-group">
-      <button class="btn btn-primary" onclick="currentGame.startNewRound()">Play Again</button>
-      <button class="btn btn-secondary" onclick="currentGame.showSetup()">New Setup</button>
+      <button class="btn btn-primary" data-action="startNewRound">Play Again</button>
+      <button class="btn btn-secondary" data-action="showSetup">New Setup</button>
     </div>`;
     this.container.innerHTML = html;
   }

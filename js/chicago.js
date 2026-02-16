@@ -31,7 +31,7 @@ class ChicagoGame {
           <option value="6">6 Players</option>
         </select>
         <br>
-        <button class="btn btn-primary" onclick="currentGame.startGame()">Start Game</button>
+        <button class="btn btn-primary" data-action="startGame">Start Game</button>
       </div>
     `;
   }
@@ -97,7 +97,7 @@ class ChicagoGame {
 
     if (p.isHuman) {
       status.textContent = `Roll 2 dice to hit ${target}!`;
-      actions.innerHTML = `<button class="btn btn-primary" onclick="currentGame.doRoll()">Roll Dice</button>`;
+      actions.innerHTML = `<button class="btn btn-primary" data-action="doRoll">Roll Dice</button>`;
     } else {
       status.textContent = `${p.name} is rolling...`;
       actions.innerHTML = '';
@@ -152,7 +152,7 @@ class ChicagoGame {
         html += `<tr><td>${p.name}</td><td>${p.roundScore > 0 ? '+' + p.roundScore : '0'}</td><td>${p.totalScore}</td></tr>`;
       });
       html += '</table>';
-      html += `<div class="btn-group"><button class="btn btn-primary" onclick="currentGame.advanceRound()">Next Round (Target: ${this.currentRound + 2})</button></div>`;
+      html += `<div class="btn-group"><button class="btn btn-primary" data-action="advanceRound">Next Round (Target: ${this.currentRound + 2})</button></div>`;
       this.container.innerHTML = html;
     }
   }
@@ -179,8 +179,8 @@ class ChicagoGame {
     });
     html += '</table>';
     html += `<div class="btn-group">
-      <button class="btn btn-primary" onclick="currentGame.startGame()">Play Again</button>
-      <button class="btn btn-secondary" onclick="currentGame.showSetup()">New Setup</button>
+      <button class="btn btn-primary" data-action="startGame">Play Again</button>
+      <button class="btn btn-secondary" data-action="showSetup">New Setup</button>
     </div>`;
     this.container.innerHTML = html;
   }

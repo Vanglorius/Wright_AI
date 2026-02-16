@@ -32,7 +32,7 @@ class BuncoGame {
           <option value="6">6 Players</option>
         </select>
         <br>
-        <button class="btn btn-primary" onclick="currentGame.startGame()">Start Game</button>
+        <button class="btn btn-primary" data-action="startGame">Start Game</button>
       </div>
     `;
   }
@@ -92,7 +92,7 @@ class BuncoGame {
 
     if (p.isHuman) {
       status.textContent = `Roll to match ${this.currentRound}s!`;
-      actions.innerHTML = `<button class="btn btn-primary" onclick="currentGame.doRoll()">Roll Dice</button>`;
+      actions.innerHTML = `<button class="btn btn-primary" data-action="doRoll">Roll Dice</button>`;
     } else {
       status.textContent = `${p.name} is rolling...`;
       actions.innerHTML = '';
@@ -181,7 +181,7 @@ class BuncoGame {
         html += `<tr><td>${p.name}</td><td>${p.roundScore}</td><td>${p.totalScore}</td><td>${p.buncos}</td></tr>`;
       });
       html += '</table>';
-      html += `<div class="btn-group"><button class="btn btn-primary" onclick="currentGame.advanceRound()">Next Round</button></div>`;
+      html += `<div class="btn-group"><button class="btn btn-primary" data-action="advanceRound">Next Round</button></div>`;
       this.container.innerHTML = html;
     }
   }
@@ -209,8 +209,8 @@ class BuncoGame {
     });
     html += '</table>';
     html += `<div class="btn-group">
-      <button class="btn btn-primary" onclick="currentGame.startGame()">Play Again</button>
-      <button class="btn btn-secondary" onclick="currentGame.showSetup()">New Setup</button>
+      <button class="btn btn-primary" data-action="startGame">Play Again</button>
+      <button class="btn btn-secondary" data-action="showSetup">New Setup</button>
     </div>`;
     this.container.innerHTML = html;
   }

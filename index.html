@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
   <title>Dice Game Hub - Cee-Lo &amp; More</title>
   <link rel="stylesheet" href="css/styles.css">
 </head>
@@ -10,72 +10,72 @@
   <div id="app">
     <header>
       <h1 id="header-title">Dice Game Hub</h1>
-      <button id="back-btn" class="hidden" onclick="showMenu()">&#8592; Back to Games</button>
+      <button id="back-btn" class="hidden">&#8592; Back to Games</button>
     </header>
 
     <main id="menu" class="game-menu">
       <p class="subtitle">Choose a dice game to play</p>
       <div class="game-grid">
-        <div class="game-card" onclick="loadGame('ceelo')">
+        <button class="game-card" data-game="ceelo">
           <div class="game-icon">&#127922;&#127922;&#127922;</div>
           <h2>Cee-Lo (4-5-6)</h2>
           <p>Roll 4-5-6 to win! The classic street dice game.</p>
           <span class="dice-count">3 dice</span>
-        </div>
-        <div class="game-card" onclick="loadGame('ship')">
+        </button>
+        <button class="game-card" data-game="ship">
           <div class="game-icon">&#9875;</div>
           <h2>Ship, Captain &amp; Crew</h2>
           <p>Roll 6-5-4 in order, then score your cargo!</p>
           <span class="dice-count">5 dice</span>
-        </div>
-        <div class="game-card" onclick="loadGame('boston')">
+        </button>
+        <button class="game-card" data-game="boston">
           <div class="game-icon">&#127961;</div>
           <h2>Going to Boston</h2>
           <p>Keep the highest die each roll. Win the most rounds!</p>
           <span class="dice-count">3 dice</span>
-        </div>
-        <div class="game-card" onclick="loadGame('pig')">
+        </button>
+        <button class="game-card" data-game="pig">
           <div class="game-icon">&#128055;</div>
           <h2>Pig</h2>
           <p>Push your luck! Roll or hold, but don't roll a 1.</p>
           <span class="dice-count">1 die</span>
-        </div>
-        <div class="game-card" onclick="loadGame('beetle')">
+        </button>
+        <button class="game-card" data-game="beetle">
           <div class="game-icon">&#128030;</div>
           <h2>Beetle</h2>
           <p>Roll to draw beetle parts. Complete your beetle first!</p>
           <span class="dice-count">1 die</span>
-        </div>
-        <div class="game-card" onclick="loadGame('farkle')">
+        </button>
+        <button class="game-card" data-game="farkle">
           <div class="game-icon">&#127775;</div>
           <h2>Farkle</h2>
           <p>Score 10,000 points with strategic dice combinations!</p>
           <span class="dice-count">6 dice</span>
-        </div>
-        <div class="game-card" onclick="loadGame('bunco')">
+        </button>
+        <button class="game-card" data-game="bunco">
           <div class="game-icon">&#127880;</div>
           <h2>Bunco</h2>
           <p>Match the round number! Roll Buncos for 21 points.</p>
           <span class="dice-count">3 dice</span>
-        </div>
-        <div class="game-card" onclick="loadGame('zanzibar')">
+        </button>
+        <button class="game-card" data-game="zanzibar">
           <div class="game-icon">&#127758;</div>
           <h2>Zanzibar</h2>
           <p>Shed your chips! Roll 4-5-6 for the ultimate combo.</p>
           <span class="dice-count">3 dice</span>
-        </div>
-        <div class="game-card" onclick="loadGame('chicago')">
+        </button>
+        <button class="game-card" data-game="chicago">
           <div class="game-icon">&#127747;</div>
           <h2>Chicago</h2>
           <p>Hit the target number each round across 11 rounds!</p>
           <span class="dice-count">2 dice</span>
-        </div>
-        <div class="game-card" onclick="loadGame('sevens')">
+        </button>
+        <button class="game-card" data-game="sevens">
           <div class="game-icon">7&#8419;</div>
           <h2>Sevens</h2>
           <p>Remove dice that sum to 7. Keep the highest total!</p>
           <span class="dice-count">6 dice</span>
-        </div>
+        </button>
       </div>
     </main>
 

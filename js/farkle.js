@@ -36,7 +36,7 @@ class FarkleGame {
           <option value="4">4 Players</option>
         </select>
         <br>
-        <button class="btn btn-primary" onclick="currentGame.startGame()">Start Game</button>
+        <button class="btn btn-primary" data-action="startGame">Start Game</button>
       </div>
     `;
   }
@@ -127,7 +127,7 @@ class FarkleGame {
     if (p.isHuman) {
       if (this.dice.length === 0) {
         status.textContent = `Roll ${this.activeDiceCount} dice!`;
-        actions.innerHTML = `<button class="btn btn-primary" onclick="currentGame.doRoll()">Roll Dice</button>`;
+        actions.innerHTML = `<button class="btn btn-primary" data-action="doRoll">Roll Dice</button>`;
       } else {
         this.updateActionButtons();
       }
@@ -153,10 +153,10 @@ class FarkleGame {
       const remaining = this.activeDiceCount - this.selectedIndices.length;
       const hotDice = remaining === 0;
 
-      let btns = `<button class="btn btn-primary" onclick="currentGame.setAsideAndRoll()">
+      let btns = `<button class="btn btn-primary" data-action="setAsideAndRoll">
         Set Aside & Roll${hotDice ? ' (Hot Dice! 6 new dice)' : ` (${remaining} dice)`}
       </button>`;
-      btns += `<button class="btn btn-warning" onclick="currentGame.bankScore()">Bank ${potentialTotal} Points</button>`;
+      btns += `<button class="btn btn-warning" data-action="bankScore">Bank ${potentialTotal} Points</button>`;
       actions.innerHTML = btns;
     } else if (this.selectedIndices.length > 0) {
       status.textContent = `Selected dice don't form a valid scoring combo. Try a different selection.`;
@@ -167,7 +167,7 @@ class FarkleGame {
       status.className = 'status-bar info';
       actions.innerHTML = '';
       if (this.turnScore > 0) {
-        actions.innerHTML = `<button class="btn btn-warning" onclick="currentGame.bankScore()">Bank ${this.turnScore} Points</button>`;
+        actions.innerHTML = `<button class="btn btn-warning" data-action="bankScore">Bank ${this.turnScore} Points</button>`;
       }
     }
   }
@@ -334,8 +334,8 @@ class FarkleGame {
     });
     html += '</table>';
     html += `<div class="btn-group">
-      <button class="btn btn-primary" onclick="currentGame.startGame()">Play Again</button>
-      <button class="btn btn-secondary" onclick="currentGame.showSetup()">New Setup</button>
+      <button class="btn btn-primary" data-action="startGame">Play Again</button>
+      <button class="btn btn-secondary" data-action="showSetup">New Setup</button>
     </div>`;
     this.container.innerHTML = html;
   }
