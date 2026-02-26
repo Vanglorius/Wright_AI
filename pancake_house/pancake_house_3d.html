@@ -12,31 +12,29 @@ canvas { display: block; }
 /* HUD overlay */
 #hud {
   position: fixed; top: 0; left: 0; width: 100%; pointer-events: none; z-index: 10;
-  display: flex; justify-content: space-between; padding: 20px 40px;
+  display: flex; justify-content: space-between; padding: 18px 30px;
 }
 .fighter-hud {
-  background: rgba(0,0,0,0.7); border-radius: 12px; padding: 14px 22px;
-  min-width: 280px; border: 2px solid rgba(255,255,255,0.15);
+  background: rgba(0,0,0,0.75); border-radius: 10px; padding: 12px 20px;
+  min-width: 260px; border: 2px solid rgba(255,255,255,0.15);
 }
 .fighter-hud.player { border-left: 4px solid #4fc3f7; }
 .fighter-hud.enemy  { border-right: 4px solid #ef5350; text-align: right; }
-.fighter-name { font-size: 18px; font-weight: 700; margin-bottom: 6px; text-transform: uppercase; letter-spacing: 1px; }
+.fighter-name { font-size: 16px; font-weight: 700; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 1px; }
 .player .fighter-name { color: #4fc3f7; }
 .enemy  .fighter-name { color: #ef5350; }
 .bar-container {
-  background: #333; border-radius: 6px; height: 18px; margin: 4px 0; overflow: hidden;
+  background: #333; border-radius: 6px; height: 16px; margin: 3px 0; overflow: hidden;
   border: 1px solid rgba(255,255,255,0.1);
 }
-.bar-fill {
-  height: 100%; border-radius: 6px; transition: width 0.25s ease;
-}
-.hp-fill   { background: linear-gradient(90deg, #c62828, #ef5350, #e53935); }
-.bar-label { color: #ccc; font-size: 12px; display: flex; justify-content: space-between; }
+.bar-fill { height: 100%; border-radius: 6px; transition: width 0.25s ease; }
+.hp-fill  { background: linear-gradient(90deg, #c62828, #ef5350, #e53935); }
+.bar-label { color: #ccc; font-size: 11px; display: flex; justify-content: space-between; }
 
 /* Center info */
 #center-info {
   position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%);
-  color: #fff; font-size: 48px; font-weight: 900; text-align: center;
+  color: #fff; font-size: 52px; font-weight: 900; text-align: center;
   text-shadow: 0 0 30px rgba(255,100,0,0.8), 2px 2px 4px #000;
   pointer-events: none; z-index: 20; opacity: 0; transition: opacity 0.3s;
   letter-spacing: 3px;
@@ -65,32 +63,30 @@ canvas { display: block; }
 }
 @keyframes pulse { 0%,100% { opacity: 0.4; } 50% { opacity: 1; } }
 #title-screen .controls-info {
-  margin-top: 40px; font-size: 14px; color: #aaa; line-height: 2;
-  text-align: center;
+  margin-top: 40px; font-size: 14px; color: #aaa; line-height: 2; text-align: center;
 }
 .controls-info span { color: #ffcc02; font-weight: 700; }
 
 /* Hit flash */
 #hit-flash {
   position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-  pointer-events: none; z-index: 15; opacity: 0;
-  transition: opacity 0.08s;
+  pointer-events: none; z-index: 15; opacity: 0; transition: opacity 0.08s;
 }
-#hit-flash.red   { background: rgba(255,0,0,0.15); opacity: 1; }
-#hit-flash.white { background: rgba(255,255,255,0.15); opacity: 1; }
+#hit-flash.red   { background: rgba(255,0,0,0.18); opacity: 1; }
+#hit-flash.white { background: rgba(255,255,255,0.18); opacity: 1; }
 
 /* Controls overlay */
 #controls-overlay {
-  position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
-  background: rgba(0,0,0,0.6); border-radius: 10px; padding: 10px 24px;
-  color: #aaa; font-size: 13px; pointer-events: none; z-index: 10;
-  display: flex; gap: 20px;
+  position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%);
+  background: rgba(0,0,0,0.55); border-radius: 8px; padding: 8px 20px;
+  color: #aaa; font-size: 12px; pointer-events: none; z-index: 10;
+  display: flex; gap: 16px;
 }
 #controls-overlay span { color: #ffcc02; }
 
 /* Combo display */
 #combo-display {
-  position: fixed; left: 50%; bottom: 80px; transform: translateX(-50%);
+  position: fixed; left: 50%; bottom: 70px; transform: translateX(-50%);
   color: #ffcc02; font-size: 28px; font-weight: 900; pointer-events: none;
   z-index: 15; opacity: 0; transition: opacity 0.3s;
   text-shadow: 0 0 15px rgba(255,200,0,0.6);
@@ -100,11 +96,11 @@ canvas { display: block; }
 /* Damage numbers */
 .damage-number {
   position: fixed; pointer-events: none; z-index: 16;
-  font-size: 32px; font-weight: 900; color: #ff4444;
+  font-size: 30px; font-weight: 900; color: #ff4444;
   text-shadow: 0 0 8px rgba(255,0,0,0.5), 1px 1px 2px #000;
   animation: floatUp 1s ease-out forwards;
 }
-.damage-number.heal { color: #4caf50; }
+.damage-number.blocked { color: #8888ff; }
 @keyframes floatUp {
   0%   { opacity: 1; transform: translateY(0) scale(1.2); }
   100% { opacity: 0; transform: translateY(-80px) scale(0.8); }
@@ -176,16 +172,15 @@ const G = {
 // ============================================================
 //  CONSTANTS
 // ============================================================
-const ARENA_W = 18, ARENA_D = 12;
-const MOVE_SPEED = 8, DASH_SPEED = 22, DASH_DUR = 0.18, DASH_COOLDOWN = 0.8;
-const PUNCH_DMG = 8, KICK_DMG = 14, PUNCH_RANGE = 1.6, KICK_RANGE = 1.9;
-const PUNCH_STARTUP = 0.08, PUNCH_ACTIVE = 0.12, PUNCH_RECOVERY = 0.2;
-const KICK_STARTUP  = 0.12, KICK_ACTIVE  = 0.14, KICK_RECOVERY  = 0.35;
+const ARENA_W = 14, ARENA_D = 10;
+const MOVE_SPEED = 7, DASH_SPEED = 20, DASH_DUR = 0.18, DASH_COOLDOWN = 0.8;
+const PUNCH_DMG = 8, KICK_DMG = 14, PUNCH_RANGE = 1.8, KICK_RANGE = 2.1;
+const PUNCH_STARTUP = 0.06, PUNCH_ACTIVE = 0.12, PUNCH_RECOVERY = 0.18;
+const KICK_STARTUP  = 0.1, KICK_ACTIVE  = 0.14, KICK_RECOVERY  = 0.3;
 const BLOCK_REDUCTION = 0.7;
 const HITSTUN = 0.35;
 const AI_REACTION = 0.3;
 const COMBO_WINDOW = 0.6;
-
 const PLAYER_MAX_HP = 100, ENEMY_MAX_HP = 100;
 
 // ============================================================
@@ -196,13 +191,13 @@ class Fighter {
     this.isPlayer = isPlayer;
     this.hp = isPlayer ? PLAYER_MAX_HP : ENEMY_MAX_HP;
     this.maxHp = this.hp;
-    this.x = isPlayer ? -4 : 4;
+    this.x = isPlayer ? -3 : 3;
     this.z = 0;
     this.vx = 0; this.vz = 0;
     this.facing = isPlayer ? 1 : -1;
-    this.state = 'idle'; // idle, punch, kick, block, hitstun, dash
+    this.state = 'idle';
     this.stateTimer = 0;
-    this.attackPhase = 'none'; // startup, active, recovery
+    this.attackPhase = 'none';
     this.attackPhaseTimer = 0;
     this.hasHitThisAttack = false;
     this.dashCooldown = 0;
@@ -215,120 +210,176 @@ class Fighter {
   }
 
   buildModel() {
-    const skin = this.isPlayer ? 0xffcc88 : 0xbb8866;
-    const shirtColor = this.isPlayer ? 0x2244aa : 0xcc2222;
-    const pantsColor = this.isPlayer ? 0x334455 : 0x222222;
+    const skin = this.isPlayer ? 0xd4a574 : 0xc68642;
+    const shirtColor = this.isPlayer ? 0x1a5276 : 0xb71c1c;
+    const pantsColor = this.isPlayer ? 0x2c3e50 : 0x1a1a1a;
+    const shoeColor = 0x2c2c2c;
 
-    // Torso
-    const torsoGeo = new THREE.BoxGeometry(0.8, 1.0, 0.5);
-    const torsoMat = new THREE.MeshLambertMaterial({ color: shirtColor });
+    // ---- TORSO ----
+    const torsoGeo = new THREE.BoxGeometry(0.9, 1.05, 0.55);
+    const torsoMat = new THREE.MeshPhongMaterial({ color: shirtColor });
     const torso = new THREE.Mesh(torsoGeo, torsoMat);
-    torso.position.y = 1.5;
+    torso.position.y = 1.55;
     torso.castShadow = true;
     this.group.add(torso);
     this.bodyParts.torso = torso;
 
-    // Head
-    const headGeo = new THREE.SphereGeometry(0.28, 12, 10);
-    const headMat = new THREE.MeshLambertMaterial({ color: skin });
+    // Shirt collar
+    const collarGeo = new THREE.BoxGeometry(0.5, 0.1, 0.4);
+    const collarMat = new THREE.MeshPhongMaterial({ color: shirtColor });
+    const collar = new THREE.Mesh(collarGeo, collarMat);
+    collar.position.set(0, 2.1, -0.08);
+    this.group.add(collar);
+
+    // ---- HEAD ----
+    const headGeo = new THREE.BoxGeometry(0.45, 0.5, 0.45);
+    const headMat = new THREE.MeshPhongMaterial({ color: skin });
     const head = new THREE.Mesh(headGeo, headMat);
-    head.position.y = 2.3;
+    head.position.y = 2.4;
     head.castShadow = true;
     this.group.add(head);
     this.bodyParts.head = head;
 
-    // Hair / hat
+    // Eyes
+    const eyeGeo = new THREE.BoxGeometry(0.08, 0.06, 0.04);
+    const eyeWhiteGeo = new THREE.BoxGeometry(0.12, 0.08, 0.04);
+    const eyeWhiteMat = new THREE.MeshBasicMaterial({ color: 0xffffff });
+    const eyeMat = new THREE.MeshBasicMaterial({ color: 0x111111 });
+
+    [-0.1, 0.1].forEach(ex => {
+      const ew = new THREE.Mesh(eyeWhiteGeo, eyeWhiteMat);
+      ew.position.set(ex, 2.44, -0.24);
+      this.group.add(ew);
+      const eye = new THREE.Mesh(eyeGeo, eyeMat);
+      eye.position.set(ex, 2.44, -0.26);
+      this.group.add(eye);
+    });
+
+    // Mouth
+    const mouthGeo = new THREE.BoxGeometry(0.15, 0.04, 0.04);
+    const mouthMat = new THREE.MeshBasicMaterial({ color: 0x8b4513 });
+    const mouth = new THREE.Mesh(mouthGeo, mouthMat);
+    mouth.position.set(0, 2.28, -0.24);
+    this.group.add(mouth);
+
     if (this.isPlayer) {
       // Baseball cap
-      const brimGeo = new THREE.CylinderGeometry(0.35, 0.35, 0.04, 12);
-      const capMat = new THREE.MeshLambertMaterial({ color: 0x1a1a6e });
-      const brim = new THREE.Mesh(brimGeo, capMat);
-      brim.position.set(0, 2.48, -0.08);
+      const capMat = new THREE.MeshPhongMaterial({ color: 0x1a237e });
+      const capTop = new THREE.Mesh(new THREE.BoxGeometry(0.52, 0.15, 0.52), capMat);
+      capTop.position.set(0, 2.72, 0);
+      this.group.add(capTop);
+      const brim = new THREE.Mesh(new THREE.BoxGeometry(0.55, 0.04, 0.3), capMat);
+      brim.position.set(0, 2.66, -0.25);
       this.group.add(brim);
-      const crownGeo = new THREE.SphereGeometry(0.3, 10, 6, 0, Math.PI * 2, 0, Math.PI / 2);
-      const crown = new THREE.Mesh(crownGeo, capMat);
-      crown.position.y = 2.48;
-      this.group.add(crown);
     } else {
-      // Staff visor / bandana
-      const bandGeo = new THREE.BoxGeometry(0.6, 0.08, 0.58);
-      const bandMat = new THREE.MeshLambertMaterial({ color: 0xffcc02 });
-      const band = new THREE.Mesh(bandGeo, bandMat);
-      band.position.y = 2.42;
-      this.group.add(band);
+      // Staff: yellow visor / bandana + white apron
+      const visorMat = new THREE.MeshPhongMaterial({ color: 0xffc107 });
+      const visor = new THREE.Mesh(new THREE.BoxGeometry(0.52, 0.12, 0.52), visorMat);
+      visor.position.set(0, 2.7, 0);
+      this.group.add(visor);
+
       // Apron
-      const apronGeo = new THREE.BoxGeometry(0.82, 0.7, 0.06);
-      const apronMat = new THREE.MeshLambertMaterial({ color: 0xeeeeee });
-      const apron = new THREE.Mesh(apronGeo, apronMat);
-      apron.position.set(0, 1.3, -0.28);
+      const apronMat = new THREE.MeshPhongMaterial({ color: 0xf5f5f5 });
+      const apron = new THREE.Mesh(new THREE.BoxGeometry(0.85, 0.75, 0.08), apronMat);
+      apron.position.set(0, 1.35, -0.3);
       this.group.add(apron);
+
+      // Apron strings
+      const stringMat = new THREE.MeshPhongMaterial({ color: 0xdddddd });
+      const stringL = new THREE.Mesh(new THREE.BoxGeometry(0.04, 0.3, 0.04), stringMat);
+      stringL.position.set(-0.3, 1.55, -0.22);
+      this.group.add(stringL);
+      const stringR = new THREE.Mesh(new THREE.BoxGeometry(0.04, 0.3, 0.04), stringMat);
+      stringR.position.set(0.3, 1.55, -0.22);
+      this.group.add(stringR);
     }
 
-    // Eyes
-    const eyeGeo = new THREE.SphereGeometry(0.04, 6, 6);
-    const eyeMat = new THREE.MeshBasicMaterial({ color: 0x111111 });
-    const eyeL = new THREE.Mesh(eyeGeo, eyeMat);
-    eyeL.position.set(-0.1, 2.34, -0.24);
-    this.group.add(eyeL);
-    const eyeR = new THREE.Mesh(eyeGeo, eyeMat);
-    eyeR.position.set(0.1, 2.34, -0.24);
-    this.group.add(eyeR);
+    // ---- UPPER ARMS ----
+    const upperArmGeo = new THREE.BoxGeometry(0.22, 0.45, 0.22);
+    const upperArmMat = new THREE.MeshPhongMaterial({ color: shirtColor });
 
-    // Arms
-    const armGeo = new THREE.BoxGeometry(0.22, 0.7, 0.22);
-    const armMat = new THREE.MeshLambertMaterial({ color: skin });
+    const upperArmL = new THREE.Mesh(upperArmGeo, upperArmMat);
+    upperArmL.position.set(-0.6, 1.7, 0);
+    upperArmL.castShadow = true;
+    this.group.add(upperArmL);
+    this.bodyParts.upperArmL = upperArmL;
 
-    const armL = new THREE.Mesh(armGeo, armMat);
-    armL.position.set(-0.55, 1.55, 0);
-    armL.castShadow = true;
-    this.group.add(armL);
-    this.bodyParts.armL = armL;
+    const upperArmR = new THREE.Mesh(upperArmGeo, upperArmMat);
+    upperArmR.position.set(0.6, 1.7, 0);
+    upperArmR.castShadow = true;
+    this.group.add(upperArmR);
+    this.bodyParts.upperArmR = upperArmR;
 
-    const armR = new THREE.Mesh(armGeo, armMat);
-    armR.position.set(0.55, 1.55, 0);
-    armR.castShadow = true;
-    this.group.add(armR);
-    this.bodyParts.armR = armR;
+    // ---- FOREARMS ----
+    const forearmGeo = new THREE.BoxGeometry(0.18, 0.4, 0.18);
+    const forearmMat = new THREE.MeshPhongMaterial({ color: skin });
 
-    // Fists
-    const fistGeo = new THREE.SphereGeometry(0.12, 8, 6);
-    const fistMat = new THREE.MeshLambertMaterial({ color: skin });
+    const forearmL = new THREE.Mesh(forearmGeo, forearmMat);
+    forearmL.position.set(-0.6, 1.3, 0);
+    this.group.add(forearmL);
+    this.bodyParts.forearmL = forearmL;
+
+    const forearmR = new THREE.Mesh(forearmGeo, forearmMat);
+    forearmR.position.set(0.6, 1.3, 0);
+    this.group.add(forearmR);
+    this.bodyParts.forearmR = forearmR;
+
+    // ---- FISTS ----
+    const fistGeo = new THREE.BoxGeometry(0.16, 0.16, 0.16);
+    const fistMat = new THREE.MeshPhongMaterial({ color: skin });
+
     const fistL = new THREE.Mesh(fistGeo, fistMat);
-    fistL.position.set(-0.55, 1.15, 0);
+    fistL.position.set(-0.6, 1.05, 0);
     this.group.add(fistL);
     this.bodyParts.fistL = fistL;
 
     const fistR = new THREE.Mesh(fistGeo, fistMat);
-    fistR.position.set(0.55, 1.15, 0);
+    fistR.position.set(0.6, 1.05, 0);
     this.group.add(fistR);
     this.bodyParts.fistR = fistR;
 
-    // Legs
-    const legGeo = new THREE.BoxGeometry(0.28, 0.8, 0.28);
-    const legMat = new THREE.MeshLambertMaterial({ color: pantsColor });
+    // ---- HIPS ----
+    const hipGeo = new THREE.BoxGeometry(0.7, 0.25, 0.45);
+    const hipMat = new THREE.MeshPhongMaterial({ color: pantsColor });
+    const hips = new THREE.Mesh(hipGeo, hipMat);
+    hips.position.y = 0.95;
+    this.group.add(hips);
+
+    // Belt
+    const beltGeo = new THREE.BoxGeometry(0.75, 0.08, 0.5);
+    const beltMat = new THREE.MeshPhongMaterial({ color: 0x4e342e });
+    const belt = new THREE.Mesh(beltGeo, beltMat);
+    belt.position.y = 1.03;
+    this.group.add(belt);
+
+    // ---- LEGS ----
+    const legGeo = new THREE.BoxGeometry(0.26, 0.7, 0.26);
+    const legMat = new THREE.MeshPhongMaterial({ color: pantsColor });
 
     const legL = new THREE.Mesh(legGeo, legMat);
-    legL.position.set(-0.2, 0.5, 0);
+    legL.position.set(-0.2, 0.48, 0);
     legL.castShadow = true;
     this.group.add(legL);
     this.bodyParts.legL = legL;
 
     const legR = new THREE.Mesh(legGeo, legMat);
-    legR.position.set(0.2, 0.5, 0);
+    legR.position.set(0.2, 0.48, 0);
     legR.castShadow = true;
     this.group.add(legR);
     this.bodyParts.legR = legR;
 
-    // Shoes
-    const shoeGeo = new THREE.BoxGeometry(0.3, 0.14, 0.38);
-    const shoeMat = new THREE.MeshLambertMaterial({ color: 0x222222 });
+    // ---- SHOES ----
+    const shoeGeo = new THREE.BoxGeometry(0.28, 0.14, 0.38);
+    const shoeMat = new THREE.MeshPhongMaterial({ color: shoeColor });
+
     const shoeL = new THREE.Mesh(shoeGeo, shoeMat);
     shoeL.position.set(-0.2, 0.07, -0.04);
     this.group.add(shoeL);
+    this.bodyParts.shoeL = shoeL;
+
     const shoeR = new THREE.Mesh(shoeGeo, shoeMat);
     shoeR.position.set(0.2, 0.07, -0.04);
     this.group.add(shoeR);
-    this.bodyParts.shoeL = shoeL;
     this.bodyParts.shoeR = shoeR;
 
     this.group.position.set(this.x, 0, this.z);
@@ -338,7 +389,7 @@ class Fighter {
 
   startAttack(type) {
     if (this.state !== 'idle' && this.state !== 'block') return;
-    this.state = type; // 'punch' or 'kick'
+    this.state = type;
     this.attackPhase = 'startup';
     this.attackPhaseTimer = type === 'punch' ? PUNCH_STARTUP : KICK_STARTUP;
     this.hasHitThisAttack = false;
@@ -374,16 +425,12 @@ class Fighter {
     let dmg = amount;
     if (this.blocking) dmg = Math.round(dmg * (1 - BLOCK_REDUCTION));
     this.hp = Math.max(0, this.hp - dmg);
-
     if (!this.blocking) {
       this.state = 'hitstun';
       this.stateTimer = HITSTUN;
-      // Knockback
       const dir = Math.sign(this.x - attacker.x) || 1;
       this.vx = dir * 6;
     }
-
-    // Combo tracking for attacker
     const now = G.clock.elapsedTime;
     if (now - attacker.lastHitTime < COMBO_WINDOW) {
       attacker.comboCount++;
@@ -391,35 +438,23 @@ class Fighter {
       attacker.comboCount = 1;
     }
     attacker.lastHitTime = now;
-
     return dmg;
   }
 
   update(dt) {
-    // Timers
     if (this.dashCooldown > 0) this.dashCooldown -= dt;
 
-    // State machine
     switch (this.state) {
       case 'dash':
         this.stateTimer -= dt;
-        if (this.stateTimer <= 0) {
-          this.state = 'idle';
-          this.vx = 0; this.vz = 0;
-        }
+        if (this.stateTimer <= 0) { this.state = 'idle'; this.vx = 0; this.vz = 0; }
         break;
-
       case 'hitstun':
         this.stateTimer -= dt;
         this.vx *= 0.9;
-        if (this.stateTimer <= 0) {
-          this.state = 'idle';
-          this.vx = 0; this.vz = 0;
-        }
+        if (this.stateTimer <= 0) { this.state = 'idle'; this.vx = 0; this.vz = 0; }
         break;
-
-      case 'punch':
-      case 'kick':
+      case 'punch': case 'kick':
         this.attackPhaseTimer -= dt;
         if (this.attackPhaseTimer <= 0) {
           if (this.attackPhase === 'startup') {
@@ -429,27 +464,19 @@ class Fighter {
             this.attackPhase = 'recovery';
             this.attackPhaseTimer = this.state === 'punch' ? PUNCH_RECOVERY : KICK_RECOVERY;
           } else {
-            this.state = 'idle';
-            this.attackPhase = 'none';
+            this.state = 'idle'; this.attackPhase = 'none';
           }
         }
         break;
     }
 
-    // Movement
     this.x += this.vx * dt;
     this.z += this.vz * dt;
-
-    // Clamp to arena
-    this.x = Math.max(-ARENA_W/2 + 0.5, Math.min(ARENA_W/2 - 0.5, this.x));
-    this.z = Math.max(-ARENA_D/2 + 0.5, Math.min(ARENA_D/2 - 0.5, this.z));
-
+    this.x = Math.max(-ARENA_W/2 + 0.6, Math.min(ARENA_W/2 - 0.6, this.x));
+    this.z = Math.max(-ARENA_D/2 + 0.6, Math.min(ARENA_D/2 - 0.6, this.z));
     this.group.position.x = this.x;
     this.group.position.z = this.z;
-
-    // Face opponent
     this.group.rotation.y = this.facing > 0 ? 0 : Math.PI;
-
     this.animate(dt);
   }
 
@@ -457,120 +484,128 @@ class Fighter {
     const t = G.clock.elapsedTime;
     const bp = this.bodyParts;
 
-    // Reset positions
-    bp.armL.position.set(-0.55, 1.55, 0);
-    bp.armR.position.set(0.55, 1.55, 0);
-    bp.fistL.position.set(-0.55, 1.15, 0);
-    bp.fistR.position.set(0.55, 1.15, 0);
-    bp.legL.position.set(-0.2, 0.5, 0);
-    bp.legR.position.set(0.2, 0.5, 0);
-    bp.legL.rotation.set(0, 0, 0);
-    bp.legR.rotation.set(0, 0, 0);
-    bp.armL.rotation.set(0, 0, 0);
-    bp.armR.rotation.set(0, 0, 0);
-    bp.torso.rotation.set(0, 0, 0);
+    // Reset all part positions/rotations to default
+    bp.upperArmL.position.set(-0.6, 1.7, 0); bp.upperArmL.rotation.set(0,0,0);
+    bp.upperArmR.position.set(0.6, 1.7, 0);  bp.upperArmR.rotation.set(0,0,0);
+    bp.forearmL.position.set(-0.6, 1.3, 0);   bp.forearmL.rotation.set(0,0,0);
+    bp.forearmR.position.set(0.6, 1.3, 0);    bp.forearmR.rotation.set(0,0,0);
+    bp.fistL.position.set(-0.6, 1.05, 0);
+    bp.fistR.position.set(0.6, 1.05, 0);
+    bp.legL.position.set(-0.2, 0.48, 0); bp.legL.rotation.set(0,0,0);
+    bp.legR.position.set(0.2, 0.48, 0);  bp.legR.rotation.set(0,0,0);
+    bp.shoeL.position.set(-0.2, 0.07, -0.04);
+    bp.shoeR.position.set(0.2, 0.07, -0.04);
+    bp.torso.rotation.set(0,0,0);
+    bp.torso.position.y = 1.55;
+    bp.head.position.set(0, 2.4, 0);
+    bp.head.rotation.set(0,0,0);
 
     switch (this.state) {
       case 'idle': {
-        // Subtle idle sway
-        const sway = Math.sin(t * 2.5) * 0.04;
-        bp.torso.position.y = 1.5 + sway;
-        bp.head.position.y = 2.3 + sway;
-        // Fists up in fighting stance
-        bp.armL.position.set(-0.58, 1.65, -0.15);
-        bp.armR.position.set(0.58, 1.65, -0.15);
-        bp.fistL.position.set(-0.58, 1.75, -0.3);
-        bp.fistR.position.set(0.58, 1.75, -0.3);
-        bp.armL.rotation.x = -0.5;
-        bp.armR.rotation.x = -0.5;
+        const bob = Math.sin(t * 3) * 0.03;
+        bp.torso.position.y = 1.55 + bob;
+        bp.head.position.y = 2.4 + bob;
+        // Fighting stance — fists up
+        bp.upperArmL.position.set(-0.58, 1.72, -0.1);
+        bp.upperArmR.position.set(0.58, 1.72, -0.1);
+        bp.upperArmL.rotation.x = -0.6; bp.upperArmR.rotation.x = -0.6;
+        bp.forearmL.position.set(-0.58, 1.48, -0.28);
+        bp.forearmR.position.set(0.58, 1.48, -0.28);
+        bp.forearmL.rotation.x = -1.0; bp.forearmR.rotation.x = -1.0;
+        bp.fistL.position.set(-0.58, 1.58, -0.42);
+        bp.fistR.position.set(0.58, 1.58, -0.42);
         break;
       }
 
       case 'punch': {
-        // Punch animation - extend right fist forward
-        let punchExt = 0;
+        let ext = 0;
         if (this.attackPhase === 'startup') {
-          punchExt = -0.15; // Wind up
-          bp.torso.rotation.y = 0.15;
+          ext = 0.1; bp.torso.rotation.y = 0.2;
         } else if (this.attackPhase === 'active') {
-          punchExt = -0.8;
-          bp.torso.rotation.y = -0.2;
+          ext = -0.9; bp.torso.rotation.y = -0.25;
         } else {
-          punchExt = -0.3;
+          ext = -0.3; bp.torso.rotation.y = -0.1;
         }
-        bp.armR.position.set(0.45, 1.6, punchExt);
-        bp.fistR.position.set(0.45, 1.6, punchExt - 0.35);
-        bp.armR.rotation.x = -1.2;
-        // Left arm guard
-        bp.armL.position.set(-0.58, 1.65, -0.15);
-        bp.fistL.position.set(-0.58, 1.75, -0.3);
-        bp.armL.rotation.x = -0.5;
+        // Punching arm (right) extends forward
+        bp.upperArmR.position.set(0.5, 1.7, ext * 0.3);
+        bp.upperArmR.rotation.x = -1.4;
+        bp.forearmR.position.set(0.5, 1.6, ext);
+        bp.forearmR.rotation.x = -0.3;
+        bp.fistR.position.set(0.5, 1.6, ext - 0.2);
+        // Guard arm stays up
+        bp.upperArmL.position.set(-0.58, 1.72, -0.1);
+        bp.upperArmL.rotation.x = -0.6;
+        bp.forearmL.position.set(-0.58, 1.48, -0.28);
+        bp.forearmL.rotation.x = -1.0;
+        bp.fistL.position.set(-0.58, 1.58, -0.42);
         break;
       }
 
       case 'kick': {
-        let kickExt = 0;
+        let ext = 0;
         if (this.attackPhase === 'startup') {
-          kickExt = -0.1;
-          bp.legR.position.y = 0.6;
+          ext = -0.1;
+          bp.legR.position.set(0.2, 0.6, ext);
+          bp.legR.rotation.x = -0.3;
         } else if (this.attackPhase === 'active') {
-          kickExt = -0.9;
-          bp.legR.position.set(0.2, 0.8, kickExt);
-          bp.legR.rotation.x = -1.2;
-          bp.shoeR.position.set(0.2, 0.8, kickExt - 0.2);
+          ext = -1.0;
+          bp.legR.position.set(0.2, 0.85, ext);
+          bp.legR.rotation.x = -1.3;
+          bp.shoeR.position.set(0.2, 0.85, ext - 0.15);
         } else {
-          kickExt = -0.3;
-          bp.legR.position.set(0.2, 0.6, kickExt);
-          bp.legR.rotation.x = -0.4;
+          ext = -0.3;
+          bp.legR.position.set(0.2, 0.65, ext);
+          bp.legR.rotation.x = -0.5;
         }
-        // Lean back
-        bp.torso.rotation.x = 0.15;
+        bp.torso.rotation.x = 0.12;
         // Arms guard
-        bp.armL.position.set(-0.58, 1.65, -0.15);
-        bp.armR.position.set(0.58, 1.65, -0.15);
-        bp.fistL.position.set(-0.58, 1.75, -0.3);
-        bp.fistR.position.set(0.58, 1.75, -0.3);
+        bp.upperArmL.position.set(-0.58, 1.72, -0.1);
+        bp.upperArmR.position.set(0.58, 1.72, -0.1);
+        bp.upperArmL.rotation.x = -0.6; bp.upperArmR.rotation.x = -0.6;
+        bp.forearmL.position.set(-0.58, 1.48, -0.28);
+        bp.forearmR.position.set(0.58, 1.48, -0.28);
+        bp.fistL.position.set(-0.58, 1.58, -0.42);
+        bp.fistR.position.set(0.58, 1.58, -0.42);
         break;
       }
 
       case 'block': {
-        // Arms crossed in front
-        bp.armL.position.set(-0.3, 1.65, -0.35);
-        bp.armR.position.set(0.3, 1.65, -0.35);
-        bp.fistL.position.set(-0.25, 1.8, -0.45);
-        bp.fistR.position.set(0.25, 1.8, -0.45);
-        bp.armL.rotation.x = -1.0;
-        bp.armR.rotation.x = -1.0;
-        // Crouch slightly
-        bp.torso.position.y = 1.4;
-        bp.head.position.y = 2.2;
+        // Arms crossed in front, crouched
+        bp.upperArmL.position.set(-0.35, 1.7, -0.3);
+        bp.upperArmR.position.set(0.35, 1.7, -0.3);
+        bp.upperArmL.rotation.x = -1.2; bp.upperArmR.rotation.x = -1.2;
+        bp.forearmL.position.set(-0.3, 1.7, -0.45);
+        bp.forearmR.position.set(0.3, 1.7, -0.45);
+        bp.fistL.position.set(-0.25, 1.8, -0.5);
+        bp.fistR.position.set(0.25, 1.8, -0.5);
+        bp.torso.position.y = 1.45;
+        bp.head.position.y = 2.3;
         break;
       }
 
       case 'hitstun': {
-        // Stagger
-        const shake = Math.sin(t * 30) * 0.1;
+        const shake = Math.sin(t * 35) * 0.12;
         bp.torso.position.x = shake;
-        bp.torso.rotation.z = shake * 0.5;
-        bp.head.position.x = shake * 1.2;
+        bp.torso.rotation.z = shake * 0.4;
+        bp.head.position.x = shake * 1.3;
+        bp.head.rotation.z = -shake * 0.3;
         break;
       }
 
       case 'dash': {
-        // Lean into dash
-        bp.torso.rotation.x = -0.3;
-        bp.head.position.y = 2.2;
+        bp.torso.rotation.x = -0.35;
+        bp.head.position.y = 2.25;
         break;
       }
     }
 
-    // Walking animation when moving in idle
+    // Walking leg swing when moving in idle
     if (this.state === 'idle' && (Math.abs(this.vx) > 0.5 || Math.abs(this.vz) > 0.5)) {
-      const walkCycle = Math.sin(t * 10) * 0.3;
-      bp.legL.rotation.x = walkCycle;
-      bp.legR.rotation.x = -walkCycle;
-      bp.armL.rotation.x += -walkCycle * 0.4;
-      bp.armR.rotation.x += walkCycle * 0.4;
+      const walk = Math.sin(t * 10) * 0.35;
+      bp.legL.rotation.x = walk;
+      bp.legR.rotation.x = -walk;
+      bp.upperArmL.rotation.x += -walk * 0.3;
+      bp.upperArmR.rotation.x += walk * 0.3;
     }
   }
 }
@@ -603,35 +638,25 @@ class AIController {
     const dz = p.z - f.z;
     const dist = Math.sqrt(dx*dx + dz*dz);
 
-    // Face player
     f.facing = dx > 0 ? 1 : -1;
 
-    // Decide action
     if (this.thinkTimer <= 0) {
       this.thinkTimer = AI_REACTION + Math.random() * 0.2;
 
-      if (dist < 2.0 && p.state === 'punch' || p.state === 'kick') {
-        // React to incoming attack
+      if (dist < 2.2 && (p.state === 'punch' || p.state === 'kick')) {
         if (Math.random() < 0.4) {
-          this.action = 'block';
-          this.blockTimer = 0.4 + Math.random() * 0.3;
+          this.action = 'block'; this.blockTimer = 0.4 + Math.random() * 0.3;
         } else if (Math.random() < 0.3 && f.dashCooldown <= 0) {
           this.action = 'dashAway';
         } else {
           this.action = 'approach';
         }
-      } else if (dist < KICK_RANGE && this.attackCooldown <= 0) {
-        // In range, attack
-        if (Math.random() < 0.55) {
-          this.action = 'punch';
-        } else {
-          this.action = 'kick';
-        }
+      } else if (dist < KICK_RANGE + 0.3 && this.attackCooldown <= 0) {
+        this.action = Math.random() < 0.55 ? 'punch' : 'kick';
         this.attackCooldown = 0.5 + Math.random() * 0.6;
       } else if (dist > 3.5) {
         this.action = 'approach';
       } else {
-        // Mid range - mix of approach and strafe
         if (Math.random() < 0.4) {
           this.action = 'strafe';
           this.strafeDir = Math.random() < 0.5 ? 1 : -1;
@@ -642,19 +667,16 @@ class AIController {
       }
     }
 
-    // Execute action
     if (f.state === 'hitstun' || f.state === 'dash') return;
 
     switch (this.action) {
       case 'approach': {
         f.stopBlock();
-        if (dist > 1.5) {
-          const speed = MOVE_SPEED * 0.75;
-          f.vx = (dx / dist) * speed;
-          f.vz = (dz / dist) * speed;
-        } else {
-          f.vx = 0; f.vz = 0;
-        }
+        if (dist > 1.6) {
+          const sp = MOVE_SPEED * 0.72;
+          f.vx = (dx / dist) * sp;
+          f.vz = (dz / dist) * sp;
+        } else { f.vx = 0; f.vz = 0; }
         break;
       }
       case 'strafe': {
@@ -667,301 +689,404 @@ class AIController {
         break;
       }
       case 'punch':
-        f.vx = 0; f.vz = 0;
-        f.stopBlock();
-        f.startAttack('punch');
-        this.action = 'idle';
-        break;
+        f.vx = 0; f.vz = 0; f.stopBlock(); f.startAttack('punch'); this.action = 'idle'; break;
       case 'kick':
-        f.vx = 0; f.vz = 0;
-        f.stopBlock();
-        f.startAttack('kick');
-        this.action = 'idle';
-        break;
+        f.vx = 0; f.vz = 0; f.stopBlock(); f.startAttack('kick'); this.action = 'idle'; break;
       case 'block':
-        f.vx = 0; f.vz = 0;
-        f.startBlock();
-        if (this.blockTimer <= 0) {
-          f.stopBlock();
-          this.action = 'approach';
-        }
+        f.vx = 0; f.vz = 0; f.startBlock();
+        if (this.blockTimer <= 0) { f.stopBlock(); this.action = 'approach'; }
         break;
       case 'dashAway': {
-        const awayX = -dx, awayZ = -dz;
-        f.startDash(awayX, awayZ);
-        this.action = 'idle';
-        break;
+        f.startDash(-dx, -dz); this.action = 'idle'; break;
       }
       case 'idle':
-        f.vx = 0; f.vz = 0;
-        break;
+        f.vx = 0; f.vz = 0; break;
     }
   }
 }
 
 // ============================================================
-//  BUILD DINER ENVIRONMENT
+//  TEXTURE HELPERS
+// ============================================================
+function makeCheckerTexture(c1, c2, tiles, size) {
+  const can = document.createElement('canvas');
+  can.width = can.height = size;
+  const ctx = can.getContext('2d');
+  const ts = size / tiles;
+  for (let r = 0; r < tiles; r++) {
+    for (let c = 0; c < tiles; c++) {
+      ctx.fillStyle = (r + c) % 2 === 0 ? c1 : c2;
+      ctx.fillRect(c * ts, r * ts, ts, ts);
+    }
+  }
+  const tex = new THREE.CanvasTexture(can);
+  tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+  return tex;
+}
+
+function makeTextSign(text, w, h, bg, fg, fontSize, fontFace) {
+  const can = document.createElement('canvas');
+  can.width = w; can.height = h;
+  const ctx = can.getContext('2d');
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, w, h);
+  ctx.fillStyle = fg;
+  ctx.font = `bold ${fontSize}px ${fontFace || 'Arial'}`;
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillText(text, w/2, h/2);
+  return new THREE.CanvasTexture(can);
+}
+
+// ============================================================
+//  BUILD WAFFLE-HOUSE-STYLE DINER
 // ============================================================
 function buildDiner() {
   const scene = G.scene;
+  const HW = ARENA_W / 2, HD = ARENA_D / 2;
 
-  // Floor — checkered tile
-  const floorGeo = new THREE.PlaneGeometry(ARENA_W, ARENA_D, ARENA_W, ARENA_D);
-  const floorCanvas = document.createElement('canvas');
-  floorCanvas.width = 512; floorCanvas.height = 512;
-  const fctx = floorCanvas.getContext('2d');
-  const tileSize = 32;
-  for (let y = 0; y < 512; y += tileSize) {
-    for (let x = 0; x < 512; x += tileSize) {
-      const isLight = ((x / tileSize) + (y / tileSize)) % 2 === 0;
-      fctx.fillStyle = isLight ? '#e8d5b0' : '#c4a672';
-      fctx.fillRect(x, y, tileSize, tileSize);
-    }
-  }
-  const floorTex = new THREE.CanvasTexture(floorCanvas);
-  floorTex.wrapS = floorTex.wrapT = THREE.RepeatWrapping;
-  floorTex.repeat.set(4, 3);
-  const floorMat = new THREE.MeshLambertMaterial({ map: floorTex });
-  const floor = new THREE.Mesh(floorGeo, floorMat);
+  // ---- FLOOR: classic diner checkered tile ----
+  const floorTex = makeCheckerTexture('#e8dcc8', '#c9b896', 20, 512);
+  floorTex.repeat.set(3, 2);
+  const floor = new THREE.Mesh(
+    new THREE.PlaneGeometry(ARENA_W + 4, ARENA_D + 4),
+    new THREE.MeshPhongMaterial({ map: floorTex })
+  );
   floor.rotation.x = -Math.PI / 2;
+  floor.position.y = 0;
   floor.receiveShadow = true;
   scene.add(floor);
 
-  // Walls
-  const wallMat = new THREE.MeshLambertMaterial({ color: 0xd4a060 });
-  const darkWallMat = new THREE.MeshLambertMaterial({ color: 0x8b6914 });
+  // ---- WALLS ----
+  // Waffle House interior — warm brown/tan paneling on bottom, cream paint on top
+  const wallLowerMat = new THREE.MeshPhongMaterial({ color: 0x8B6914 });
+  const wallUpperMat = new THREE.MeshPhongMaterial({ color: 0xF5E6C8 });
+
+  function makeWall(w, h, x, y, z, ry) {
+    const g = new THREE.Group();
+    // Lower paneling
+    const lower = new THREE.Mesh(new THREE.BoxGeometry(w, h * 0.4, 0.15), wallLowerMat);
+    lower.position.y = h * 0.2;
+    g.add(lower);
+    // Upper wall
+    const upper = new THREE.Mesh(new THREE.BoxGeometry(w, h * 0.6, 0.15), wallUpperMat);
+    upper.position.y = h * 0.7;
+    g.add(upper);
+    // Trim strip between
+    const trim = new THREE.Mesh(
+      new THREE.BoxGeometry(w + 0.02, 0.08, 0.18),
+      new THREE.MeshPhongMaterial({ color: 0x5D4037 })
+    );
+    trim.position.y = h * 0.4;
+    g.add(trim);
+
+    g.position.set(x, y, z);
+    g.rotation.y = ry || 0;
+    scene.add(g);
+    return g;
+  }
 
   // Back wall
-  const backWall = new THREE.Mesh(new THREE.BoxGeometry(ARENA_W, 4, 0.3), wallMat);
-  backWall.position.set(0, 2, ARENA_D/2);
-  backWall.receiveShadow = true;
-  scene.add(backWall);
+  makeWall(ARENA_W + 2, 4, 0, 0, HD + 0.5, 0);
+  // Left wall
+  makeWall(ARENA_D + 2, 4, -HW - 0.5, 0, 0, Math.PI / 2);
+  // Right wall
+  makeWall(ARENA_D + 2, 4, HW + 0.5, 0, 0, Math.PI / 2);
+  // Front wall — partial with window gap in center
+  makeWall(4, 4, -HW + 1.5, 0, -HD - 0.5, 0);
+  makeWall(4, 4, HW - 1.5, 0, -HD - 0.5, 0);
 
-  // Side walls
-  const sideWallL = new THREE.Mesh(new THREE.BoxGeometry(0.3, 4, ARENA_D), wallMat);
-  sideWallL.position.set(-ARENA_W/2, 2, 0);
-  scene.add(sideWallL);
+  // Front windows (glass panes)
+  const glassMat = new THREE.MeshPhongMaterial({
+    color: 0x1a0a2e, transparent: true, opacity: 0.3, side: THREE.DoubleSide
+  });
+  const windowPane = new THREE.Mesh(new THREE.PlaneGeometry(ARENA_W - 6, 3), glassMat);
+  windowPane.position.set(0, 2, -HD - 0.4);
+  scene.add(windowPane);
 
-  const sideWallR = new THREE.Mesh(new THREE.BoxGeometry(0.3, 4, ARENA_D), wallMat);
-  sideWallR.position.set(ARENA_W/2, 2, 0);
-  scene.add(sideWallR);
+  // ---- CEILING ----
+  const ceilMat = new THREE.MeshPhongMaterial({ color: 0xFAF0E6, side: THREE.DoubleSide });
+  const ceiling = new THREE.Mesh(new THREE.PlaneGeometry(ARENA_W + 2, ARENA_D + 2), ceilMat);
+  ceiling.rotation.x = Math.PI / 2;
+  ceiling.position.y = 4;
+  scene.add(ceiling);
 
-  // Front partial wall (with door gap)
-  const fwL = new THREE.Mesh(new THREE.BoxGeometry(5, 4, 0.3), wallMat);
-  fwL.position.set(-ARENA_W/2 + 2.5, 2, -ARENA_D/2);
-  scene.add(fwL);
-  const fwR = new THREE.Mesh(new THREE.BoxGeometry(5, 4, 0.3), wallMat);
-  fwR.position.set(ARENA_W/2 - 2.5, 2, -ARENA_D/2);
-  scene.add(fwR);
+  // ---- CEILING FLUORESCENT LIGHTS (Waffle House signature) ----
+  const lightHousingMat = new THREE.MeshPhongMaterial({ color: 0xdddddd });
+  const lightTubeMat = new THREE.MeshBasicMaterial({ color: 0xfffff0 });
+  for (let lx = -4; lx <= 4; lx += 4) {
+    for (let lz = -2; lz <= 3; lz += 5) {
+      // Housing
+      const housing = new THREE.Mesh(new THREE.BoxGeometry(1.8, 0.08, 0.5), lightHousingMat);
+      housing.position.set(lx, 3.95, lz);
+      scene.add(housing);
+      // Glowing tube
+      const tube = new THREE.Mesh(new THREE.BoxGeometry(1.5, 0.04, 0.12), lightTubeMat);
+      tube.position.set(lx, 3.9, lz);
+      scene.add(tube);
+    }
+  }
 
-  // Ceiling
-  const ceil = new THREE.Mesh(
-    new THREE.PlaneGeometry(ARENA_W, ARENA_D),
-    new THREE.MeshLambertMaterial({ color: 0xf5e6c8, side: THREE.DoubleSide })
-  );
-  ceil.rotation.x = Math.PI / 2;
-  ceil.position.y = 4;
-  scene.add(ceil);
+  // ---- LONG COUNTER (Waffle House signature) ----
+  const counterBaseMat = new THREE.MeshPhongMaterial({ color: 0x5D4037 });
+  const counterTopMat  = new THREE.MeshPhongMaterial({ color: 0xBCAAA4, shininess: 60 });
 
-  // Counter (long bar along back wall)
-  const counterMat = new THREE.MeshLambertMaterial({ color: 0x8B4513 });
-  const counter = new THREE.Mesh(new THREE.BoxGeometry(10, 1.1, 1.0), counterMat);
-  counter.position.set(0, 0.55, ARENA_D/2 - 1.2);
-  counter.castShadow = true;
-  counter.receiveShadow = true;
-  scene.add(counter);
-  G.dinerObjects.push({ mesh: counter, min: { x: -5, z: ARENA_D/2 - 1.7 }, max: { x: 5, z: ARENA_D/2 - 0.7 } });
+  // Counter runs along back wall
+  const counterBase = new THREE.Mesh(new THREE.BoxGeometry(12, 1.0, 0.9), counterBaseMat);
+  counterBase.position.set(0, 0.5, HD - 1.0);
+  counterBase.castShadow = true; counterBase.receiveShadow = true;
+  scene.add(counterBase);
 
-  // Counter top surface (lighter)
-  const counterTop = new THREE.Mesh(
-    new THREE.BoxGeometry(10.1, 0.08, 1.1),
-    new THREE.MeshLambertMaterial({ color: 0xccbbaa })
-  );
-  counterTop.position.set(0, 1.12, ARENA_D/2 - 1.2);
-  scene.add(counterTop);
+  const counterSurface = new THREE.Mesh(new THREE.BoxGeometry(12.1, 0.07, 1.1), counterTopMat);
+  counterSurface.position.set(0, 1.02, HD - 1.0);
+  scene.add(counterSurface);
 
-  // Stools along counter
-  const stoolSeatMat = new THREE.MeshLambertMaterial({ color: 0xcc2222 });
-  const stoolLegMat  = new THREE.MeshLambertMaterial({ color: 0x888888 });
-  for (let i = -4; i <= 4; i += 2) {
-    const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 0.7, 8), stoolLegMat);
-    leg.position.set(i, 0.35, ARENA_D/2 - 2.5);
-    scene.add(leg);
-    const seat = new THREE.Mesh(new THREE.CylinderGeometry(0.3, 0.25, 0.12, 12), stoolSeatMat);
-    seat.position.set(i, 0.72, ARENA_D/2 - 2.5);
+  G.dinerObjects.push({ min: { x: -6, z: HD - 1.5 }, max: { x: 6, z: HD - 0.5 } });
+
+  // ---- COUNTER STOOLS (red vinyl, chrome base) ----
+  const seatMat = new THREE.MeshPhongMaterial({ color: 0xC62828 });
+  const chromeMat = new THREE.MeshPhongMaterial({ color: 0xAAAAAA, shininess: 80 });
+  for (let sx = -5; sx <= 5; sx += 2) {
+    // Chrome pole
+    const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.07, 0.65, 8), chromeMat);
+    pole.position.set(sx, 0.33, HD - 2.2);
+    scene.add(pole);
+    // Chrome base disc
+    const base = new THREE.Mesh(new THREE.CylinderGeometry(0.25, 0.28, 0.05, 12), chromeMat);
+    base.position.set(sx, 0.03, HD - 2.2);
+    scene.add(base);
+    // Red cushion seat
+    const seat = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.25, 0.1, 12), seatMat);
+    seat.position.set(sx, 0.7, HD - 2.2);
     seat.castShadow = true;
     scene.add(seat);
   }
 
-  // Booths (left side)
-  const boothSeatMat = new THREE.MeshLambertMaterial({ color: 0xcc3333 });
-  const boothBackMat = new THREE.MeshLambertMaterial({ color: 0xaa2222 });
-  const tableMat     = new THREE.MeshLambertMaterial({ color: 0xdec89a });
+  // ---- BOOTHS (left wall — red vinyl seats, formica tables) ----
+  const boothSeatMat = new THREE.MeshPhongMaterial({ color: 0xB71C1C });
+  const boothBackMat = new THREE.MeshPhongMaterial({ color: 0x8B0000 });
+  const formicaMat   = new THREE.MeshPhongMaterial({ color: 0xD7CCC8, shininess: 50 });
 
-  function makeBooth(x, z) {
-    // Seat 1
-    const s1 = new THREE.Mesh(new THREE.BoxGeometry(2.0, 0.5, 0.8), boothSeatMat);
-    s1.position.set(x, 0.3, z - 0.8);
-    s1.castShadow = true;
-    scene.add(s1);
-    // Seat back 1
-    const b1 = new THREE.Mesh(new THREE.BoxGeometry(2.0, 1.0, 0.15), boothBackMat);
-    b1.position.set(x, 0.9, z - 1.25);
-    scene.add(b1);
-
-    // Seat 2
-    const s2 = new THREE.Mesh(new THREE.BoxGeometry(2.0, 0.5, 0.8), boothSeatMat);
-    s2.position.set(x, 0.3, z + 0.8);
-    s2.castShadow = true;
-    scene.add(s2);
-    // Seat back 2
-    const b2 = new THREE.Mesh(new THREE.BoxGeometry(2.0, 1.0, 0.15), boothBackMat);
-    b2.position.set(x, 0.9, z + 1.25);
-    scene.add(b2);
-
-    // Table
-    const tableLeg = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.08, 0.7, 8), stoolLegMat);
-    tableLeg.position.set(x, 0.35, z);
-    scene.add(tableLeg);
-    const tableTop = new THREE.Mesh(new THREE.BoxGeometry(1.8, 0.08, 1.0), tableMat);
-    tableTop.position.set(x, 0.73, z);
-    tableTop.castShadow = true;
-    scene.add(tableTop);
-
-    // Collision for booth area
+  function makeBooth(bx, bz) {
+    // Two facing bench seats
+    [-0.75, 0.75].forEach((off, i) => {
+      const seat = new THREE.Mesh(new THREE.BoxGeometry(1.8, 0.4, 0.7), boothSeatMat);
+      seat.position.set(bx, 0.25, bz + off);
+      seat.castShadow = true;
+      scene.add(seat);
+      const backRest = new THREE.Mesh(new THREE.BoxGeometry(1.8, 0.9, 0.12), boothBackMat);
+      backRest.position.set(bx, 0.75, bz + off + (i === 0 ? -0.38 : 0.38));
+      scene.add(backRest);
+    });
+    // Table between them
+    const tLeg = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.08, 0.65, 8), chromeMat);
+    tLeg.position.set(bx, 0.33, bz);
+    scene.add(tLeg);
+    const tTop = new THREE.Mesh(new THREE.BoxGeometry(1.6, 0.06, 0.9), formicaMat);
+    tTop.position.set(bx, 0.68, bz);
+    tTop.castShadow = true;
+    scene.add(tTop);
     G.dinerObjects.push({
-      mesh: tableTop,
-      min: { x: x - 1.1, z: z - 1.4 },
-      max: { x: x + 1.1, z: z + 1.4 }
+      min: { x: bx - 1.0, z: bz - 1.2 },
+      max: { x: bx + 1.0, z: bz + 1.2 }
     });
   }
 
-  makeBooth(-ARENA_W/2 + 2, -2);
-  makeBooth(-ARENA_W/2 + 2, 2.5);
+  makeBooth(-HW + 1.5, -1.5);
+  makeBooth(-HW + 1.5, 2.2);
 
-  // Kitchen area (right side, behind a half-wall)
-  const halfWall = new THREE.Mesh(new THREE.BoxGeometry(0.2, 2.0, 5), darkWallMat);
-  halfWall.position.set(ARENA_W/2 - 3.5, 1, 2.5);
-  scene.add(halfWall);
-  G.dinerObjects.push({
-    mesh: halfWall,
-    min: { x: ARENA_W/2 - 3.6, z: 0 },
-    max: { x: ARENA_W/2 - 3.4, z: 5 }
-  });
+  // ---- KITCHEN AREA (behind counter, right side) ----
+  // Half-wall / order window divider
+  const dividerMat = new THREE.MeshPhongMaterial({ color: 0x6D4C41 });
+  const divider = new THREE.Mesh(new THREE.BoxGeometry(0.15, 1.8, 4.5), dividerMat);
+  divider.position.set(HW - 3, 0.9, HD - 0.5);
+  scene.add(divider);
 
-  // Kitchen equipment
-  // Griddle
-  const griddle = new THREE.Mesh(
-    new THREE.BoxGeometry(2, 1.0, 1.2),
-    new THREE.MeshLambertMaterial({ color: 0x555555 })
-  );
-  griddle.position.set(ARENA_W/2 - 2, 0.5, 3.5);
+  // Flat-top griddle (Waffle House signature)
+  const steelMat = new THREE.MeshPhongMaterial({ color: 0x616161, shininess: 40 });
+  const griddle = new THREE.Mesh(new THREE.BoxGeometry(2.2, 0.95, 1.0), steelMat);
+  griddle.position.set(HW - 1.5, 0.48, HD - 0.3);
   griddle.castShadow = true;
   scene.add(griddle);
-  // Griddle surface (hot!)
-  const griddleTop = new THREE.Mesh(
-    new THREE.BoxGeometry(1.8, 0.05, 1.0),
-    new THREE.MeshLambertMaterial({ color: 0x333333, emissive: 0x331100 })
+  // Griddle hot surface
+  const hotSurface = new THREE.Mesh(
+    new THREE.BoxGeometry(2.0, 0.04, 0.8),
+    new THREE.MeshPhongMaterial({ color: 0x333333, emissive: 0x441100, emissiveIntensity: 0.5 })
   );
-  griddleTop.position.set(ARENA_W/2 - 2, 1.03, 3.5);
-  scene.add(griddleTop);
-  G.dinerObjects.push({
-    mesh: griddle,
-    min: { x: ARENA_W/2 - 3, z: 2.9 },
-    max: { x: ARENA_W/2 - 1, z: 4.1 }
-  });
+  hotSurface.position.set(HW - 1.5, 0.97, HD - 0.3);
+  scene.add(hotSurface);
+  G.dinerObjects.push({ min: { x: HW - 2.6, z: HD - 0.8 }, max: { x: HW - 0.4, z: HD + 0.2 } });
 
   // Deep fryer
-  const fryer = new THREE.Mesh(
-    new THREE.BoxGeometry(1.0, 1.2, 0.8),
-    new THREE.MeshLambertMaterial({ color: 0x666666 })
-  );
-  fryer.position.set(ARENA_W/2 - 1.5, 0.6, 1.5);
+  const fryer = new THREE.Mesh(new THREE.BoxGeometry(0.8, 1.05, 0.7), steelMat);
+  fryer.position.set(HW - 1.2, 0.53, HD - 1.8);
   fryer.castShadow = true;
   scene.add(fryer);
-  G.dinerObjects.push({
-    mesh: fryer,
-    min: { x: ARENA_W/2 - 2, z: 1.1 },
-    max: { x: ARENA_W/2 - 1, z: 1.9 }
-  });
 
-  // Plates / clutter on counter
-  const plateMat = new THREE.MeshLambertMaterial({ color: 0xffffff });
-  for (let i = 0; i < 5; i++) {
-    const plate = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.2, 0.03, 10), plateMat);
-    plate.position.set(-4 + i * 2 + Math.random(), 1.14, ARENA_D/2 - 1.2 + (Math.random()-0.5)*0.3);
+  // ---- ITEMS ON COUNTER ----
+  const plateMat = new THREE.MeshPhongMaterial({ color: 0xFAFAFA });
+  const pancakeMat = new THREE.MeshPhongMaterial({ color: 0xDAA520 });
+  const syrupMat = new THREE.MeshPhongMaterial({ color: 0x8B4513 });
+  const mugMat = new THREE.MeshPhongMaterial({ color: 0xFFF8E1 });
+  const coffeeMat = new THREE.MeshPhongMaterial({ color: 0x3E2723 });
+
+  // Plates with pancake stacks
+  for (let px = -4; px <= 3; px += 2.5) {
+    const plate = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.22, 0.03, 12), plateMat);
+    plate.position.set(px, 1.06, HD - 1.0);
     scene.add(plate);
-  }
-
-  // Pancake stacks on plates
-  const pancakeMat = new THREE.MeshLambertMaterial({ color: 0xe8c06a });
-  for (let i = 0; i < 3; i++) {
-    const px = -3 + i * 3;
+    // Pancake stack
     for (let j = 0; j < 3; j++) {
-      const pancake = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.18, 0.04, 10), pancakeMat);
-      pancake.position.set(px, 1.16 + j * 0.04, ARENA_D/2 - 1.2);
+      const pancake = new THREE.Mesh(new THREE.CylinderGeometry(0.17, 0.17, 0.04, 12), pancakeMat);
+      pancake.position.set(px, 1.09 + j * 0.04, HD - 1.0);
       scene.add(pancake);
     }
+    // Butter pat on top
+    const butter = new THREE.Mesh(
+      new THREE.BoxGeometry(0.08, 0.03, 0.08),
+      new THREE.MeshPhongMaterial({ color: 0xFFEB3B })
+    );
+    butter.position.set(px, 1.23, HD - 1.0);
+    scene.add(butter);
   }
-
-  // Syrup bottle
-  const syrupMat = new THREE.MeshLambertMaterial({ color: 0x8B4513 });
-  const syrup = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.08, 0.3, 8), syrupMat);
-  syrup.position.set(1, 1.3, ARENA_D/2 - 1.2);
-  scene.add(syrup);
 
   // Coffee mugs
-  const mugMat = new THREE.MeshLambertMaterial({ color: 0xeeeeee });
-  for (let i = 0; i < 3; i++) {
-    const mug = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.07, 0.14, 8), mugMat);
-    mug.position.set(-2 + i * 2.5, 1.2, ARENA_D/2 - 1.0);
+  for (let mx = -3; mx <= 4; mx += 3.5) {
+    const mug = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.06, 0.12, 8), mugMat);
+    mug.position.set(mx, 1.12, HD - 0.7);
     scene.add(mug);
+    // Coffee inside
+    const coffee = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 0.02, 8), coffeeMat);
+    coffee.position.set(mx, 1.17, HD - 0.7);
+    scene.add(coffee);
   }
 
-  // "PANCAKE HOUSE" sign on back wall
-  const signCanvas = document.createElement('canvas');
-  signCanvas.width = 512; signCanvas.height = 128;
-  const sctx = signCanvas.getContext('2d');
-  sctx.fillStyle = '#2a1500';
-  sctx.fillRect(0, 0, 512, 128);
-  sctx.fillStyle = '#ffcc02';
-  sctx.font = 'bold 56px Arial';
-  sctx.textAlign = 'center';
-  sctx.fillText('PANCAKE HOUSE', 256, 78);
-  const signTex = new THREE.CanvasTexture(signCanvas);
-  const sign = new THREE.Mesh(
-    new THREE.PlaneGeometry(4.5, 1.1),
-    new THREE.MeshBasicMaterial({ map: signTex })
-  );
-  sign.position.set(0, 3.2, ARENA_D/2 - 0.16);
-  sign.rotation.y = Math.PI;
-  scene.add(sign);
+  // Syrup bottles
+  for (let sx = -2; sx <= 2; sx += 4) {
+    const bottle = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.07, 0.25, 8), syrupMat);
+    bottle.position.set(sx, 1.18, HD - 0.65);
+    scene.add(bottle);
+    // Cap
+    const cap = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.03, 0.05, 0.06, 8),
+      new THREE.MeshPhongMaterial({ color: 0x222222 })
+    );
+    cap.position.set(sx, 1.33, HD - 0.65);
+    scene.add(cap);
+  }
 
-  // Neon "OPEN" sign on front area
-  const neonCanvas = document.createElement('canvas');
-  neonCanvas.width = 256; neonCanvas.height = 64;
-  const nctx = neonCanvas.getContext('2d');
-  nctx.fillStyle = '#000';
-  nctx.fillRect(0, 0, 256, 64);
-  nctx.fillStyle = '#ff3366';
-  nctx.font = 'bold 42px Arial';
-  nctx.textAlign = 'center';
-  nctx.fillText('OPEN 24HR', 128, 44);
-  const neonTex = new THREE.CanvasTexture(neonCanvas);
+  // Napkin holders on booth tables
+  const napkinMat = new THREE.MeshPhongMaterial({ color: 0xCCCCCC });
+  [{ x: -HW + 1.5, z: -1.5 }, { x: -HW + 1.5, z: 2.2 }].forEach(p => {
+    const holder = new THREE.Mesh(new THREE.BoxGeometry(0.15, 0.18, 0.1), napkinMat);
+    holder.position.set(p.x + 0.5, 0.8, p.z);
+    scene.add(holder);
+  });
+
+  // ---- SIGNS ----
+  // "PANCAKE HOUSE" main sign on back wall
+  const mainSignTex = makeTextSign('PANCAKE HOUSE', 512, 128, '#1a0a00', '#FFD600', 60);
+  const mainSign = new THREE.Mesh(
+    new THREE.PlaneGeometry(4.5, 1.1),
+    new THREE.MeshBasicMaterial({ map: mainSignTex })
+  );
+  mainSign.position.set(0, 3.3, HD + 0.35);
+  mainSign.rotation.y = Math.PI;
+  scene.add(mainSign);
+
+  // "OPEN 24 HRS" neon sign near front window
+  const neonTex = makeTextSign('OPEN 24 HRS', 256, 64, '#000000', '#FF1744', 38);
   const neonSign = new THREE.Mesh(
-    new THREE.PlaneGeometry(2.5, 0.6),
+    new THREE.PlaneGeometry(2.2, 0.55),
     new THREE.MeshBasicMaterial({ map: neonTex })
   );
-  neonSign.position.set(0, 3.2, -ARENA_D/2 + 0.16);
+  neonSign.position.set(0, 3.2, -HD - 0.3);
   scene.add(neonSign);
 
-  // Ceiling lights
-  const lightFixtureMat = new THREE.MeshBasicMaterial({ color: 0xfff8e0 });
-  for (let x = -5; x <= 5; x += 5) {
-    const fixture = new THREE.Mesh(new THREE.BoxGeometry(1.5, 0.08, 0.4), lightFixtureMat);
-    fixture.position.set(x, 3.95, 0);
-    scene.add(fixture);
-  }
+  // Menu board behind counter
+  const menuTex = makeTextSign('TODAY: ALL-STAR SPECIAL $8.99', 512, 96, '#2E2E2E', '#FFFFFF', 32);
+  const menuBoard = new THREE.Mesh(
+    new THREE.PlaneGeometry(3.5, 0.65),
+    new THREE.MeshBasicMaterial({ map: menuTex })
+  );
+  menuBoard.position.set(-2, 2.8, HD + 0.35);
+  menuBoard.rotation.y = Math.PI;
+  scene.add(menuBoard);
+
+  // Waffle / order system sign
+  const orderTex = makeTextSign('ORDER UP!', 256, 64, '#4E342E', '#FFD600', 36);
+  const orderSign = new THREE.Mesh(
+    new THREE.PlaneGeometry(1.8, 0.45),
+    new THREE.MeshBasicMaterial({ map: orderTex })
+  );
+  orderSign.position.set(HW - 3, 2.2, HD - 0.4);
+  orderSign.rotation.y = Math.PI;
+  scene.add(orderSign);
+
+  // ---- JUKEBOX (Waffle House staple) ----
+  const jukeboxMat = new THREE.MeshPhongMaterial({ color: 0x4A148C });
+  const jukebox = new THREE.Mesh(new THREE.BoxGeometry(0.7, 1.4, 0.5), jukeboxMat);
+  jukebox.position.set(HW - 0.8, 0.7, -HD + 0.8);
+  jukebox.castShadow = true;
+  scene.add(jukebox);
+  // Chrome trim
+  const jbTrim = new THREE.Mesh(new THREE.BoxGeometry(0.74, 0.08, 0.54), chromeMat);
+  jbTrim.position.set(HW - 0.8, 1.0, -HD + 0.8);
+  scene.add(jbTrim);
+  // Screen
+  const jbScreen = new THREE.Mesh(
+    new THREE.PlaneGeometry(0.5, 0.5),
+    new THREE.MeshBasicMaterial({ color: 0x7C4DFF })
+  );
+  jbScreen.position.set(HW - 0.8, 1.15, -HD + 0.54);
+  scene.add(jbScreen);
+  G.dinerObjects.push({ min: { x: HW - 1.2, z: -HD + 0.5 }, max: { x: HW - 0.4, z: -HD + 1.1 } });
+
+  // ---- CASH REGISTER ----
+  const registerMat = new THREE.MeshPhongMaterial({ color: 0x333333 });
+  const register = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.35, 0.4), registerMat);
+  register.position.set(-5, 1.2, HD - 1.0);
+  scene.add(register);
+  // Screen
+  const regScreen = new THREE.Mesh(
+    new THREE.BoxGeometry(0.3, 0.2, 0.02),
+    new THREE.MeshBasicMaterial({ color: 0x00E676 })
+  );
+  regScreen.position.set(-5, 1.32, HD - 1.21);
+  scene.add(regScreen);
+
+  // ---- WET FLOOR SIGN (fun detail) ----
+  const wetFloorMat = new THREE.MeshPhongMaterial({ color: 0xFFEB3B });
+  const wetFloor = new THREE.Mesh(new THREE.BoxGeometry(0.3, 0.6, 0.02), wetFloorMat);
+  wetFloor.position.set(3, 0.3, -2);
+  wetFloor.rotation.y = 0.3;
+  scene.add(wetFloor);
+  const wfText = makeTextSign('WET FLOOR', 128, 64, '#FFEB3B', '#000000', 20);
+  const wfLabel = new THREE.Mesh(
+    new THREE.PlaneGeometry(0.28, 0.14),
+    new THREE.MeshBasicMaterial({ map: wfText })
+  );
+  wfLabel.position.set(3, 0.38, -1.99);
+  wfLabel.rotation.y = 0.3;
+  scene.add(wfLabel);
+
+  // ---- OUTSIDE DARKNESS (visible through windows) ----
+  // Dark plane behind front windows to simulate nighttime
+  const nightMat = new THREE.MeshBasicMaterial({ color: 0x0a0a1a });
+  const nightBg = new THREE.Mesh(new THREE.PlaneGeometry(ARENA_W, 4), nightMat);
+  nightBg.position.set(0, 2, -HD - 1.5);
+  scene.add(nightBg);
+
+  // Parking lot lights visible through window (distant)
+  const streetLight = new THREE.Mesh(
+    new THREE.SphereGeometry(0.15, 8, 8),
+    new THREE.MeshBasicMaterial({ color: 0xffdd88 })
+  );
+  streetLight.position.set(-2, 3.2, -HD - 1.4);
+  scene.add(streetLight);
+  const streetLight2 = streetLight.clone();
+  streetLight2.position.set(3, 3.2, -HD - 1.4);
+  scene.add(streetLight2);
 }
 
 // ============================================================
@@ -969,16 +1094,15 @@ function buildDiner() {
 // ============================================================
 function resolveCollisions(fighter) {
   for (const obj of G.dinerObjects) {
-    const r = 0.4;
+    const r = 0.45;
     const cx = Math.max(obj.min.x, Math.min(fighter.x, obj.max.x));
     const cz = Math.max(obj.min.z, Math.min(fighter.z, obj.max.z));
     const dx = fighter.x - cx;
     const dz = fighter.z - cz;
     const dist = Math.sqrt(dx*dx + dz*dz);
     if (dist < r && dist > 0.001) {
-      const push = (r - dist);
-      fighter.x += (dx / dist) * push;
-      fighter.z += (dz / dist) * push;
+      fighter.x += (dx / dist) * (r - dist);
+      fighter.z += (dz / dist) * (r - dist);
     }
   }
 }
@@ -996,24 +1120,16 @@ function checkHit(attacker, defender) {
   const dist = Math.sqrt(dx*dx + dz*dz);
 
   if (dist < range) {
-    // Check facing
     const dotFacing = dx * attacker.facing;
-    if (dotFacing >= -0.3) { // Generous forward cone
+    if (dotFacing >= -0.3) {
       attacker.hasHitThisAttack = true;
       const baseDmg = attacker.state === 'punch' ? PUNCH_DMG : KICK_DMG;
-      // Combo bonus
       const comboMult = Math.min(1 + (attacker.comboCount - 1) * 0.15, 2.0);
       const dmg = Math.round(baseDmg * comboMult);
       const actualDmg = defender.takeDamage(dmg, attacker);
-
-      // Visual feedback
       showDamageNumber(defender, actualDmg, defender.blocking);
       flashScreen(attacker.isPlayer ? 'white' : 'red');
-
-      // Show combo
-      if (attacker.comboCount >= 2) {
-        showCombo(attacker.comboCount);
-      }
+      if (attacker.comboCount >= 2) showCombo(attacker.comboCount);
     }
   }
 }
@@ -1023,17 +1139,12 @@ function checkHit(attacker, defender) {
 // ============================================================
 function showDamageNumber(target, dmg, blocked) {
   const div = document.createElement('div');
-  div.className = 'damage-number';
-  div.textContent = blocked ? `${dmg} (BLOCKED)` : `-${dmg}`;
-  if (blocked) div.style.color = '#aaaaff';
-
-  // Project 3D position to screen
-  const pos = new THREE.Vector3(target.x, 2.5, target.z);
+  div.className = 'damage-number' + (blocked ? ' blocked' : '');
+  div.textContent = blocked ? `${dmg} BLOCKED` : `-${dmg}`;
+  const pos = new THREE.Vector3(target.x, 2.8, target.z);
   pos.project(G.camera);
-  const x = (pos.x * 0.5 + 0.5) * window.innerWidth;
-  const y = (-pos.y * 0.5 + 0.5) * window.innerHeight;
-  div.style.left = x + 'px';
-  div.style.top = y + 'px';
+  div.style.left = ((pos.x * 0.5 + 0.5) * window.innerWidth) + 'px';
+  div.style.top  = ((-pos.y * 0.5 + 0.5) * window.innerHeight) + 'px';
   document.body.appendChild(div);
   setTimeout(() => div.remove(), 1000);
 }
@@ -1056,9 +1167,7 @@ function showCenterInfo(text, duration) {
   const el = document.getElementById('center-info');
   el.textContent = text;
   el.classList.add('visible');
-  if (duration) {
-    setTimeout(() => el.classList.remove('visible'), duration);
-  }
+  if (duration) setTimeout(() => el.classList.remove('visible'), duration);
 }
 
 // ============================================================
@@ -1068,8 +1177,8 @@ function updateHUD() {
   const p = G.player, e = G.enemy;
   document.getElementById('p-hp').style.width = Math.max(0, (p.hp / p.maxHp) * 100) + '%';
   document.getElementById('e-hp').style.width = Math.max(0, (e.hp / e.maxHp) * 100) + '%';
-  document.getElementById('p-hp-text').textContent = `${Math.max(0,p.hp)}/${p.maxHp}`;
-  document.getElementById('e-hp-text').textContent = `${Math.max(0,e.hp)}/${e.maxHp}`;
+  document.getElementById('p-hp-text').textContent = `${Math.max(0, p.hp)}/${p.maxHp}`;
+  document.getElementById('e-hp-text').textContent = `${Math.max(0, e.hp)}/${e.maxHp}`;
 }
 
 // ============================================================
@@ -1078,27 +1187,14 @@ function updateHUD() {
 function handlePlayerInput(dt) {
   const p = G.player, e = G.enemy;
 
-  // Face enemy
   p.facing = (e.x > p.x) ? 1 : -1;
 
-  // Block
-  if (G.keys['KeyL'] || G.keys['Numpad0']) {
-    p.startBlock();
-  } else {
-    p.stopBlock();
-  }
+  if (G.keys['KeyL'] || G.keys['Numpad0']) { p.startBlock(); }
+  else { p.stopBlock(); }
 
-  // Attacks
-  if (G.keys['KeyJ']) {
-    p.startAttack('punch');
-    G.keys['KeyJ'] = false; // Consume
-  }
-  if (G.keys['KeyK']) {
-    p.startAttack('kick');
-    G.keys['KeyK'] = false;
-  }
+  if (G.keys['KeyJ']) { p.startAttack('punch'); G.keys['KeyJ'] = false; }
+  if (G.keys['KeyK']) { p.startAttack('kick');  G.keys['KeyK'] = false; }
 
-  // Movement (only in idle or block)
   if (p.state === 'idle' || p.state === 'block') {
     let mx = 0, mz = 0;
     if (G.keys['KeyW'] || G.keys['ArrowUp'])    mz += 1;
@@ -1110,11 +1206,8 @@ function handlePlayerInput(dt) {
       const len = Math.sqrt(mx*mx + mz*mz);
       p.vx = (mx / len) * MOVE_SPEED;
       p.vz = (mz / len) * MOVE_SPEED;
-    } else {
-      p.vx = 0; p.vz = 0;
-    }
+    } else { p.vx = 0; p.vz = 0; }
 
-    // Dash
     if (G.keys['Space'] && (mx || mz)) {
       p.startDash(mx, mz);
       G.keys['Space'] = false;
@@ -1127,39 +1220,27 @@ function handlePlayerInput(dt) {
 // ============================================================
 function checkGameOver() {
   if (G.over) return;
-
   if (!G.player.alive) {
-    G.over = true;
-    G.winner = 'enemy';
+    G.over = true; G.winner = 'enemy';
     showCenterInfo('K.O. — YOU LOSE!');
-    setTimeout(() => {
-      showCenterInfo('Press ENTER to Restart');
-    }, 2500);
+    setTimeout(() => showCenterInfo('Press ENTER to Restart'), 2500);
   } else if (!G.enemy.alive) {
-    G.over = true;
-    G.winner = 'player';
+    G.over = true; G.winner = 'player';
     showCenterInfo('K.O. — YOU WIN!');
-    setTimeout(() => {
-      showCenterInfo('Press ENTER to Restart');
-    }, 2500);
+    setTimeout(() => showCenterInfo('Press ENTER to Restart'), 2500);
   }
 }
 
 function restartGame() {
   G.scene.remove(G.player.group);
   G.scene.remove(G.enemy.group);
-
   G.player = new Fighter(true);
   G.enemy  = new Fighter(false);
   G.ai = new AIController(G.enemy, G.player);
-
   G.scene.add(G.player.group);
   G.scene.add(G.enemy.group);
-
-  G.over = false;
-  G.winner = null;
+  G.over = false; G.winner = null;
   document.getElementById('center-info').classList.remove('visible');
-
   showCenterInfo('FIGHT!', 1500);
 }
 
@@ -1167,55 +1248,62 @@ function restartGame() {
 //  INIT
 // ============================================================
 function init() {
-  // Renderer
+  // Renderer — no tone mapping, just bright and clear
   G.renderer = new THREE.WebGLRenderer({ antialias: true });
   G.renderer.setSize(window.innerWidth, window.innerHeight);
   G.renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
   G.renderer.shadowMap.enabled = true;
   G.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-  G.renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  G.renderer.toneMappingExposure = 0.9;
+  G.renderer.outputEncoding = THREE.sRGBEncoding;
   document.body.appendChild(G.renderer.domElement);
 
-  // Scene
+  // Scene — no fog, warm background
   G.scene = new THREE.Scene();
-  G.scene.background = new THREE.Color(0x1a0a00);
-  G.scene.fog = new THREE.Fog(0x1a0a00, 15, 30);
+  G.scene.background = new THREE.Color(0x2a1a0a);
 
-  // Camera — angled overhead to see the diner
-  G.camera = new THREE.PerspectiveCamera(50, window.innerWidth / window.innerHeight, 0.1, 100);
-  G.camera.position.set(0, 10, -12);
-  G.camera.lookAt(0, 1, 1);
+  // Camera — 3/4 overhead angle, like a classic fighting game
+  G.camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 100);
+  G.camera.position.set(0, 8, -10);
+  G.camera.lookAt(0, 1.2, 0);
 
-  // Lights
-  const ambient = new THREE.AmbientLight(0xffeedd, 0.4);
+  // ---- LIGHTING: bright Waffle House fluorescent feel ----
+  // Strong ambient so nothing is pitch black
+  const ambient = new THREE.AmbientLight(0xfff5e0, 0.65);
   G.scene.add(ambient);
 
-  // Main warm overhead light
-  const mainLight = new THREE.DirectionalLight(0xffeecc, 0.7);
-  mainLight.position.set(2, 8, -4);
+  // Main overhead directional (simulates fluorescent bank)
+  const mainLight = new THREE.DirectionalLight(0xfff8ee, 0.9);
+  mainLight.position.set(0, 10, -3);
   mainLight.castShadow = true;
-  mainLight.shadow.camera.left = -12;
-  mainLight.shadow.camera.right = 12;
-  mainLight.shadow.camera.top = 10;
-  mainLight.shadow.camera.bottom = -10;
-  mainLight.shadow.mapSize.width = 1024;
-  mainLight.shadow.mapSize.height = 1024;
+  mainLight.shadow.camera.left = -10;
+  mainLight.shadow.camera.right = 10;
+  mainLight.shadow.camera.top = 8;
+  mainLight.shadow.camera.bottom = -8;
+  mainLight.shadow.mapSize.width = 2048;
+  mainLight.shadow.mapSize.height = 2048;
   G.scene.add(mainLight);
 
-  // Fill light from above
-  const fillLight = new THREE.PointLight(0xffcc88, 0.6, 20);
-  fillLight.position.set(0, 3.8, 0);
-  G.scene.add(fillLight);
+  // Overhead point lights (each fluorescent fixture)
+  for (let lx = -4; lx <= 4; lx += 4) {
+    const pl = new THREE.PointLight(0xfff5e0, 0.4, 12);
+    pl.position.set(lx, 3.8, 0);
+    G.scene.add(pl);
+  }
 
-  // Neon accent lights
-  const neonLight1 = new THREE.PointLight(0xff3366, 0.3, 8);
-  neonLight1.position.set(0, 3, -ARENA_D/2 + 1);
-  G.scene.add(neonLight1);
+  // Warm fill from counter area
+  const counterGlow = new THREE.PointLight(0xffcc88, 0.3, 10);
+  counterGlow.position.set(0, 2, ARENA_D/2 - 1);
+  G.scene.add(counterGlow);
 
-  const neonLight2 = new THREE.PointLight(0xffcc02, 0.2, 10);
-  neonLight2.position.set(0, 3, ARENA_D/2 - 1);
-  G.scene.add(neonLight2);
+  // Neon accent (pinkish from the OPEN sign)
+  const neonGlow = new THREE.PointLight(0xff3366, 0.15, 6);
+  neonGlow.position.set(0, 2.5, -ARENA_D/2 + 0.5);
+  G.scene.add(neonGlow);
+
+  // Griddle glow (warm orange from kitchen)
+  const griddleGlow = new THREE.PointLight(0xff6600, 0.2, 5);
+  griddleGlow.position.set(ARENA_W/2 - 1.5, 1.5, ARENA_D/2 - 0.5);
+  G.scene.add(griddleGlow);
 
   // Build environment
   buildDiner();
@@ -1232,7 +1320,6 @@ function init() {
   // Input
   document.addEventListener('keydown', (e) => {
     G.keys[e.code] = true;
-
     if (e.code === 'Enter') {
       if (!G.started) {
         G.started = true;
@@ -1245,18 +1332,14 @@ function init() {
       }
     }
   });
-  document.addEventListener('keyup', (e) => {
-    G.keys[e.code] = false;
-  });
+  document.addEventListener('keyup', (e) => { G.keys[e.code] = false; });
 
-  // Resize
   window.addEventListener('resize', () => {
     G.camera.aspect = window.innerWidth / window.innerHeight;
     G.camera.updateProjectionMatrix();
     G.renderer.setSize(window.innerWidth, window.innerHeight);
   });
 
-  // Start loop
   G.clock.start();
   animate();
 }
@@ -1266,25 +1349,17 @@ function init() {
 // ============================================================
 function animate() {
   requestAnimationFrame(animate);
-
-  const dt = Math.min(G.clock.getDelta(), 0.05); // Cap delta
+  const dt = Math.min(G.clock.getDelta(), 0.05);
 
   if (G.started && !G.over) {
-    // Input
     handlePlayerInput(dt);
-
-    // AI
     G.ai.update(dt);
-
-    // Update fighters
     G.player.update(dt);
     G.enemy.update(dt);
-
-    // Collisions with environment
     resolveCollisions(G.player);
     resolveCollisions(G.enemy);
 
-    // Fighter-to-fighter push apart
+    // Push fighters apart
     const fdx = G.enemy.x - G.player.x;
     const fdz = G.enemy.z - G.player.z;
     const fdist = Math.sqrt(fdx*fdx + fdz*fdz);
@@ -1296,17 +1371,11 @@ function animate() {
       G.enemy.z  += (fdz / fdist) * push;
     }
 
-    // Hit detection
     checkHit(G.player, G.enemy);
     checkHit(G.enemy, G.player);
-
-    // Game over check
     checkGameOver();
-
-    // HUD
     updateHUD();
   } else if (G.started && G.over) {
-    // Still update animations for dead pose
     G.player.update(dt);
     G.enemy.update(dt);
   }
@@ -1314,28 +1383,27 @@ function animate() {
   // Hit flash
   if (G.hitFlashTimer > 0) {
     G.hitFlashTimer -= dt;
-    if (G.hitFlashTimer <= 0) {
-      document.getElementById('hit-flash').className = '';
-    }
+    if (G.hitFlashTimer <= 0) document.getElementById('hit-flash').className = '';
   }
 
-  // Camera follows the action
+  // Camera smoothly tracks the fight
   if (G.started) {
     const midX = (G.player.x + G.enemy.x) / 2;
     const midZ = (G.player.z + G.enemy.z) / 2;
     const spread = Math.abs(G.player.x - G.enemy.x) + Math.abs(G.player.z - G.enemy.z);
-    const camDist = Math.max(10, 8 + spread * 0.3);
+    const camHeight = 7.5 + spread * 0.15;
+    const camZ = midZ - 9 - spread * 0.1;
 
-    G.camera.position.x += (midX - G.camera.position.x) * 2 * dt;
-    G.camera.position.z += (midZ - 10 - G.camera.position.z) * 2 * dt;
-    G.camera.position.y += (camDist * 0.8 - G.camera.position.y) * 2 * dt;
-    G.camera.lookAt(midX, 1, midZ + 1);
+    const lerp = 3 * dt;
+    G.camera.position.x += (midX - G.camera.position.x) * lerp;
+    G.camera.position.y += (camHeight - G.camera.position.y) * lerp;
+    G.camera.position.z += (camZ - G.camera.position.z) * lerp;
+    G.camera.lookAt(midX, 1.2, midZ);
   }
 
   G.renderer.render(G.scene, G.camera);
 }
 
-// GO
 init();
 </script>
 </body>
