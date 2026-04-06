@@ -35,3 +35,30 @@
 .Trashes
 ehthumbs.db
 Thumbs.db
+
+# Python #
+##########
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+venv/
+.venv/
+
+# Environment & Secrets #
+##########################
+config/.env
+*.env
+
+# Generated Assets #
+#####################
+assets/audio/*.wav
+assets/audio/*.mp3
+assets/images/*.png
+assets/videos/*.mp4
+
+# Model cache #
+###############
+.cache/
+models/

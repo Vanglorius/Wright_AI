@@ -1,0 +1,79 @@
+# Zenith Melodics - Lofi Channel Configuration
+
+channel:
+  name: "Zenith Melodics"
+  companion_channel: "Ambient Zenith"
+
+audio:
+  model: "facebook/musicgen-medium"  # Options: small, medium, large
+  duration_seconds: 30               # Per-segment generation length
+  target_duration_minutes: 60        # Final track length
+  sample_rate: 32000
+  crossfade_seconds: 3               # Crossfade between segments
+  output_format: "wav"
+
+  # Lofi post-processing chain
+  effects:
+    vinyl_crackle: true
+    reverb:
+      room_size: 0.6
+      wet_level: 0.3
+    low_pass_filter_hz: 12000
+    compression:
+      threshold_db: -20
+      ratio: 4.0
+    tape_saturation: 0.15
+
+visual:
+  model: "stabilityai/stable-diffusion-xl-base-1.0"
+  width: 1920
+  height: 1080
+  guidance_scale: 7.5
+  num_inference_steps: 30
+  negative_prompt: "text, watermark, logo, blurry, low quality, distorted, nsfw"
+
+  # Branding overlay
+  overlay:
+    channel_name: true
+    track_title: true
+    font: "assets/fonts/Quicksand-Regular.ttf"
+    font_size: 48
+    font_color: "#E8D5B7"
+    position: "bottom-center"
+
+video:
+  codec: "libx264"
+  preset: "medium"
+  crf: 23                            # Quality (lower = better, 18-28 typical)
+  audio_codec: "aac"
+  audio_bitrate: "192k"
+  pixel_format: "yuv420p"
+
+youtube:
+  category_id: "10"                  # Music category
+  privacy_status: "public"
+  default_language: "en"
+  tags:
+    - "lofi"
+    - "lofi hip hop"
+    - "study music"
+    - "chill beats"
+    - "zenith melodics"
+    - "relaxing music"
+    - "focus music"
+    - "lofi beats"
+  description_template: |
+    {track_title} | Zenith Melodics
+
+    Chill lofi beats for studying, relaxing, and focusing.
+    Part of the Zenith family alongside Ambient Zenith.
+
+    Subscribe for daily lofi sessions, Monday through Friday.
+
+    #lofi #studymusic #chillbeats #zenithmelodics
+
+paths:
+  audio_output: "assets/audio"
+  image_output: "assets/images"
+  video_output: "assets/videos"
+  calendar: "content/calendar"

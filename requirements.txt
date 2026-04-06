@@ -1,0 +1,28 @@
+# Audio Generation & Processing
+audiocraft              # Meta's MusicGen for AI music generation
+pedalboard              # Spotify's audio effects (reverb, compression, etc.)
+pydub                   # Audio manipulation helpers
+soundfile               # Audio file I/O
+numpy                   # Numerical operations
+
+# Visual Generation
+diffusers               # Stable Diffusion pipeline
+transformers            # Model loading
+torch                   # PyTorch backend
+torchvision
+Pillow                  # Image manipulation & overlays
+accelerate              # GPU acceleration for diffusers
+
+# Video Composition
+# FFmpeg (system dependency - install via apt/brew)
+
+# YouTube Upload
+google-api-python-client
+google-auth-oauthlib
+google-auth-httplib2
+
+# Utilities
+pyyaml                  # Config loading
+schedule                # Task scheduling
+python-dotenv           # Environment variable management
+tqdm                    # Progress bars

@@ -1,0 +1,88 @@
+name: Zenith Melodics - Daily Content Pipeline
+
+on:
+  # Run Monday-Friday at 6:00 AM UTC (adjust for your timezone)
+  schedule:
+    - cron: '0 6 * * 1-5'
+  # Allow manual trigger
+  workflow_dispatch:
+    inputs:
+      date:
+        description: 'Target date (YYYY-MM-DD)'
+        required: false
+      dry_run:
+        description: 'Dry run mode'
+        type: boolean
+        default: false
+      skip_upload:
+        description: 'Skip YouTube upload'
+        type: boolean
+        default: false
+
+jobs:
+  generate-content:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+
+      - name: Install system dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+
+      - name: Install Python dependencies
+        run: pip install -r requirements.txt
+
+      - name: Set up credentials
+        env:
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: |
+          echo "YOUTUBE_CLIENT_ID=$YOUTUBE_CLIENT_ID" >> config/.env
+          echo "YOUTUBE_CLIENT_SECRET=$YOUTUBE_CLIENT_SECRET" >> config/.env
+          echo "YOUTUBE_REFRESH_TOKEN=$YOUTUBE_REFRESH_TOKEN" >> config/.env
+          echo "HF_TOKEN=$HF_TOKEN" >> config/.env
+
+      - name: Run content pipeline
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: |
+          DATE_ARG=""
+          DRY_RUN_ARG=""
+          SKIP_UPLOAD_ARG=""
+
+          if [ -n "${{ github.event.inputs.date }}" ]; then
+            DATE_ARG="--date ${{ github.event.inputs.date }}"
+          fi
+
+          if [ "${{ github.event.inputs.dry_run }}" = "true" ]; then
+            DRY_RUN_ARG="--dry-run"
+          fi
+
+          if [ "${{ github.event.inputs.skip_upload }}" = "true" ]; then
+            SKIP_UPLOAD_ARG="--skip-upload"
+          fi
+
+          python -m src.pipeline $DATE_ARG $DRY_RUN_ARG $SKIP_UPLOAD_ARG
+
+      - name: Upload artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: content-${{ github.run_number }}
+          path: |
+            assets/audio/*.wav
+            assets/images/*.png
+            assets/videos/*.mp4
+          retention-days: 7
